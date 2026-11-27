@@ -321,8 +321,8 @@
 
     select:focus, input:focus { border-color: var(--cyan); }
 
-    /* Timer e Notificações */
-    .top-action-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+    /* Timer e Notificações de Alarme Luminoso */
+    .top-action-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
 
     .timer-container {
       display: flex;
@@ -332,10 +332,71 @@
       border: 1px solid var(--border-subtle);
       border-radius: 10px;
       padding: 6px 14px;
+      transition: all 0.3s ease;
     }
 
-    .timer-display { font-size: 1.15rem; font-weight: 800; color: var(--cyan); min-width: 48px; }
-    .timer-display.urgent { color: var(--danger); animation: pulseGlow 0.8s infinite alternate; }
+    .timer-container.alarm-amber {
+      border-color: var(--amber);
+      background: rgba(245, 158, 11, 0.2);
+      animation: pulseAmber 1s infinite alternate;
+    }
+
+    .timer-container.alarm-red {
+      border-color: var(--danger);
+      background: rgba(244, 63, 94, 0.28);
+      animation: pulseRed 0.55s infinite alternate;
+    }
+
+    .timer-display { font-size: 1.25rem; font-weight: 800; color: var(--cyan); min-width: 56px; font-variant-numeric: tabular-nums; }
+    .timer-display.amber { color: #fcd34d; }
+    .timer-display.urgent { color: #fda4af; }
+
+    .timebox-custom-input {
+      width: 62px !important;
+      padding: 4px 6px !important;
+      font-size: 0.76rem !important;
+      text-align: center;
+    }
+
+    /* Banners de Alarme Visual */
+    .alarm-banner {
+      flex: 1;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      text-align: center;
+    }
+
+    .alarm-banner.warning-amber {
+      display: flex;
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.28), rgba(217, 119, 6, 0.38));
+      border: 2px solid var(--amber);
+      color: #fef3c7;
+      animation: pulseAmber 1s infinite alternate;
+    }
+
+    .alarm-banner.warning-red {
+      display: flex;
+      background: linear-gradient(90deg, rgba(244, 63, 94, 0.35), rgba(225, 29, 72, 0.45));
+      border: 2px solid var(--danger);
+      color: #ffffff;
+      animation: pulseRed 0.55s infinite alternate;
+    }
+
+    .alarm-banner.expired-critical {
+      display: flex;
+      background: linear-gradient(90deg, #b91c1c, #e11d48);
+      border: 2px solid #fca5a5;
+      color: #ffffff;
+      font-size: 0.92rem;
+      box-shadow: 0 0 25px rgba(244, 63, 94, 0.75);
+      animation: pulseRed 0.45s infinite alternate;
+    }
 
     .ready-banner {
       flex: 1;
@@ -345,17 +406,21 @@
       gap: 8px;
       padding: 8px 14px;
       border-radius: 10px;
-      background: linear-gradient(90deg, rgba(245, 158, 11, 0.25), rgba(236, 72, 153, 0.3));
-      border: 1px solid var(--pink);
-      color: #fff;
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.25), rgba(5, 150, 105, 0.35));
+      border: 1px solid var(--emerald);
+      color: #ecfdf5;
       font-weight: 700;
       font-size: 0.85rem;
-      animation: pulseGlow 1.2s infinite alternate;
     }
 
-    @keyframes pulseGlow {
-      from { box-shadow: 0 0 8px rgba(255, 0, 127, 0.3); }
-      to { box-shadow: 0 0 20px rgba(0, 242, 254, 0.6); }
+    @keyframes pulseAmber {
+      from { box-shadow: 0 0 6px rgba(245, 158, 11, 0.35); }
+      to { box-shadow: 0 0 24px rgba(245, 158, 11, 0.85); }
+    }
+
+    @keyframes pulseRed {
+      from { box-shadow: 0 0 10px rgba(244, 63, 94, 0.5); }
+      to { box-shadow: 0 0 32px rgba(244, 63, 94, 1); }
     }
 
     /* Painel do Analista de Requisitos */
@@ -402,6 +467,17 @@
       padding: 20px 16px; 
       min-height: 220px; 
       margin-bottom: 12px; 
+      transition: all 0.3s ease;
+    }
+
+    .poker-table-container.table-alarm-amber {
+      border-color: var(--amber);
+      box-shadow: inset 0 0 28px rgba(245, 158, 11, 0.25), 0 0 20px rgba(245, 158, 11, 0.35);
+    }
+
+    .poker-table-container.table-alarm-red {
+      border-color: var(--danger);
+      box-shadow: inset 0 0 36px rgba(244, 63, 94, 0.35), 0 0 28px rgba(244, 63, 94, 0.55);
     }
 
     .current-topic { text-align: center; margin-bottom: 14px; max-width: 85%; }
@@ -525,978 +601,4 @@
 
   <!-- Modal Visualizador Embutido de PDF -->
   <div class="modal-overlay" id="pdfViewerModal">
-    <div class="modal-box modal-large">
-      <h3>
-        <span id="pdfViewerTitle">📄 Requisitos da Demanda</span>
-        <button class="btn btn-secondary" onclick="closePdfModal()" style="padding: 2px 8px;">✕</button>
-      </h3>
-      <div style="flex: 1; border-radius: 10px; overflow: hidden; background: #070a13; border: 1px solid var(--border-subtle); margin-top: 10px;">
-        <iframe id="pdfViewerIframe" src="" style="width: 100%; height: 100%; border: none;"></iframe>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal Senha de Perfil -->
-  <div class="modal-overlay" id="passwordModal">
-    <div class="modal-box" style="width: 370px;">
-      <h3><span id="pwdModalTitle">🔒 Acesso Restrito</span></h3>
-      <div class="form-group" style="margin-top: 14px;">
-        <label id="pwdModalPrompt">Digite a sua senha individual:</label>
-        <input type="password" id="inputRolePassword" placeholder="Senha" onkeydown="if(event.key==='Enter') submitRolePassword()">
-        <span id="passwordError" style="display: none; color: var(--danger); font-size: 0.76rem; margin-top: 6px;">Senha incorreta. Tente novamente.</span>
-      </div>
-      <div class="modal-footer">
-        <button class="btn btn-secondary" onclick="cancelPassword()">Cancelar</button>
-        <button class="btn" onclick="submitRolePassword()">Entrar</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal Configurações GP -->
-  <div class="modal-overlay" id="configModal">
-    <div class="modal-box">
-      <h3>
-        <span>⚙️ Parâmetros do Jogo</span>
-        <button class="btn btn-secondary" onclick="closeConfigModal()" style="padding: 2px 8px;">✕</button>
-      </h3>
-      <div class="form-group">
-        <label>Nome da Sprint / Sala:</label>
-        <input type="text" id="cfgGameName" value="Sprint 14 — Portal Operações">
-      </div>
-      <div class="form-group">
-        <label>Baralho de Cartas:</label>
-        <select id="cfgCardSet">
-          <option value="modified_fibonacci">Modified Fibonacci (0, ½, 1, 2, 3, 5, 8, 13, 20, 40, 100, ?, ☕)</option>
-          <option value="standard_fibonacci">Fibonacci Padrão (0, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, ?)</option>
-          <option value="powers_of_2">Powers of 2 (0, 1, 2, 4, 8, 16, 32, 64, ?)</option>
-          <option value="t_shirt">T-Shirt (XXS, XS, S, M, L, XL, XXL, ?)</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>Fator de Conversão Dev (1 Ponto = X Horas):</label>
-        <input type="number" id="cfgHourMultiplier" value="2" min="0.5" step="0.5">
-      </div>
-      <div class="checkbox-group">
-        <input type="checkbox" id="cfgAllowChange" checked>
-        <label for="cfgAllowChange">Permitir reajuste de voto após revelação</label>
-      </div>
-      <div class="checkbox-group">
-        <input type="checkbox" id="cfgCalcScore" checked>
-        <label for="cfgCalcScore">Cálculo automático de moda e horas</label>
-      </div>
-      <div class="modal-footer">
-        <button class="btn btn-secondary" onclick="closeConfigModal()">Cancelar</button>
-        <button class="btn" onclick="saveConfig()">Salvar Parâmetros</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Barra Lateral -->
-  <aside id="mainSidebar">
-    <div class="sidebar-header">
-      <h2>Backlog da Sprint</h2>
-      <button class="btn btn-secondary" onclick="toggleSidebar()" title="Recolher Menu" style="padding: 3px 8px;">◀</button>
-    </div>
-
-    <!-- Ações Facilitador (GP) -->
-    <div class="story-input-container" id="storyInputSection" style="display: none;">
-      <textarea id="storyInput" placeholder="Digite ou cole aqui as demandas (uma por linha)..."></textarea>
-      <div style="display: flex; gap: 8px; margin-top: 8px;">
-        <button type="button" class="btn" style="flex: 1;" onclick="addStories()">Carregar</button>
-        <button type="button" class="btn btn-danger" onclick="clearBacklog()" title="Limpar Sprint">Limpar</button>
-      </div>
-    </div>
-
-    <ul class="story-list" id="storyList"></ul>
-
-    <div class="sidebar-footer">
-      <button type="button" class="btn btn-secondary" onclick="exportSprintReport()" style="width: 100%;">📊 Exportar Relatório Excel</button>
-      <span style="text-align: center;">Idealizado pelo GP <strong>Abner Maciel</strong></span>
-    </div>
-  </aside>
-
-  <!-- Área Principal -->
-  <main>
-    <header>
-      <div class="brand-section">
-        <button class="btn btn-secondary" id="btnExpandSidebar" onclick="toggleSidebar()" title="Expandir Menu Lateral" style="display: none; padding: 4px 9px;">▶ Menu</button>
-        <div class="logo-container" title="Prodesp - Tecnologia da Informação">
-          <img class="logo-prodesp" 
-               src="prodesp.jpg" 
-               alt="Prodesp" 
-               onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/2/23/Prodesp_logo.png';">
-        </div>
-        <div class="room-info">
-          <div class="room-title-row">
-            <h1 id="headerGameName">Sprint 14 — Portal Operações</h1>
-            <button type="button" class="btn-edit-title" id="btnQuickRename" style="display: none;" onclick="quickRenameSprint()" title="Alterar nome da Sprint">✏️ Editar Nome</button>
-          </div>
-          <p style="font-size: 0.76rem; color: var(--text-muted); margin-top: 2px;">
-            Métrica: <strong style="color: var(--cyan);">1 Ponto Dev = <span id="lblMultiplier">2</span>h</strong>
-          </p>
-        </div>
-      </div>
-
-      <div class="user-profile">
-        <button class="btn btn-secondary" id="btnOpenConfig" style="display: none;" onclick="openConfigModal()">⚙️ Configurações</button>
-        <div class="active-user-badge" id="activeUserBadge">👤 Observador</div>
-        <select id="userProfileSelect" onchange="onProfileSelectChange()">
-          <option value="observer">Observador (PO / Convidado)</option>
-          <option value="dev_gabriel">Dev — Gabriel Ramos</option>
-          <option value="dev_guilherme">Dev — Guilherme Eubank</option>
-          <option value="dev_paulo">Dev — Paulo Bernardino</option>
-          <option value="dev_alan">Dev — Alan Raposo</option>
-          <option value="analyst">Analista de Requisitos / QA</option>
-          <option value="facilitator">Facilitador / GP (Abner)</option>
-        </select>
-      </div>
-    </header>
-
-    <!-- Barra de Notificação e Timer -->
-    <div class="top-action-bar">
-      <div class="timer-container">
-        <span style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase;">⏱️ Timebox:</span>
-        <span class="timer-display" id="timerDisplay">00:00</span>
-        <div id="gpTimerControls" style="display: none; gap: 4px;">
-          <button class="btn btn-secondary" onclick="startTimer(60)" style="padding: 2px 6px; font-size: 0.72rem;">60s</button>
-          <button class="btn btn-secondary" onclick="startTimer(90)" style="padding: 2px 6px; font-size: 0.72rem;">90s</button>
-          <button class="btn btn-secondary" onclick="stopTimer()" style="padding: 2px 6px; font-size: 0.72rem;">Pausar</button>
-        </div>
-      </div>
-
-      <div class="ready-banner" id="readyNotificationBanner">
-        <span>🔔</span>
-        <span><strong>Todos os Devs já votaram!</strong> As cartas já podem ser reveladas.</span>
-      </div>
-    </div>
-
-    <!-- Painel do Analista de Requisitos / QA -->
-    <div class="qa-box" id="qaControlBox">
-      <div class="qa-header">
-        <h4>📋 Gestão de Requisitos & Critérios de Aceite (QA)</h4>
-        <span style="font-size: 0.74rem; color: var(--text-muted);" id="qaSelectedStoryName">Selecione uma tarefa para editar</span>
-      </div>
-      <div class="qa-form-grid">
-        <div class="file-input-wrapper">
-          <label style="font-size: 0.72rem; color: var(--text-muted); display: block; margin-bottom: 4px;">Arquivo PDF:</label>
-          <input type="file" id="inputQaPdfFile" accept="application/pdf">
-          <small id="lblCurrentPdfName" style="font-size: 0.7rem; color: var(--cyan); display: block; margin-top: 3px;"></small>
-        </div>
-        <div>
-          <label style="font-size: 0.72rem; color: var(--text-muted); display: block; margin-bottom: 4px;">Critérios de Aceite (Resumo):</label>
-          <input type="text" id="inputQaAcceptance" placeholder="Ex: Regra da validação de biometria" style="width: 100%;">
-        </div>
-        <div>
-          <label style="font-size: 0.72rem; color: var(--text-muted); display: block; margin-bottom: 4px;">Horas QA:</label>
-          <input type="number" id="inputQaTestHours" placeholder="Horas" min="0" step="0.5" style="width: 100%;">
-        </div>
-        <div>
-          <button type="button" class="btn btn-success" onclick="saveRequirementsAndQA()">Salvar Demanda</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Mesa Central -->
-    <div class="poker-table-container">
-      <div class="current-topic">
-        <span>História em Votação</span>
-        <h3 id="activeStoryTitle">Aguardando seleção...</h3>
-        <p class="current-topic-acceptance" id="activeStoryAcceptance"></p>
-        <div id="activeStoryPdfContainer" class="current-pdf-access"></div>
-      </div>
-
-      <div class="players-grid" id="playersGrid"></div>
-
-      <!-- Ações do Facilitador GP -->
-      <div class="table-actions" id="adminTableActions" style="display: none;">
-        <button type="button" class="btn" onclick="toggleReveal()" id="btnReveal">Revelar Cartas</button>
-        <button type="button" class="btn btn-secondary" onclick="resetRound()">Reiniciar Rodada</button>
-      </div>
-    </div>
-
-    <!-- Painel de Divergências GP -->
-    <div class="debate-panel" id="debatePanel">
-      <div class="debate-header">
-        <h4>🎯 Análise de Divergências & Consenso Técnico</h4>
-        <span style="font-size: 0.74rem; color: var(--cyan); font-weight: 600;" id="debateAvgAdoption">Média sugerida: -</span>
-      </div>
-      <div class="debate-grid">
-        <div class="debate-card min">
-          <span>📉 Menor Estimativa</span>
-          <strong id="minVoteDevs" style="color: var(--cyan);">-</strong>
-          <small id="minVoteVal">-</small>
-        </div>
-        <div class="debate-card max">
-          <span>📈 Maior Estimativa</span>
-          <strong id="maxVoteDevs" style="color: var(--pink);">-</strong>
-          <small id="maxVoteVal">-</small>
-        </div>
-        <div class="debate-script">
-          <strong>Roteiro GP:</strong>
-          <div id="debateScriptText" style="margin-top: 3px;">Pergunte aos extremos sobre complexidades ou simplificações.</div>
-        </div>
-      </div>
-      <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 10px;">
-        <button type="button" class="btn btn-secondary" onclick="allowDevsToAdjust()">🔄 Reabrir para Ajustes</button>
-        <button type="button" class="btn btn-success" id="btnAssignScore" onclick="assignScoreToCurrentStory()">💾 Concluir Estimativa Dev</button>
-      </div>
-    </div>
-
-    <!-- Métricas Gerais -->
-    <div class="metrics-bar">
-      <div class="metric-item">
-        <span>Votos Registrados</span>
-        <strong id="statVoted" style="color: var(--cyan);">0/0</strong>
-      </div>
-      <div class="metric-item">
-        <span>Consenso Dev (Pontos)</span>
-        <strong id="statConsensus" style="color: var(--purple);">-</strong>
-      </div>
-      <div class="metric-item">
-        <span>Horas Testes (QA)</span>
-        <strong id="statQaHours" style="color: var(--amber);">-</strong>
-      </div>
-      <div class="metric-item">
-        <span>Total Demanda (Dev + QA)</span>
-        <strong id="statTotalHours" style="color: var(--emerald);">-</strong>
-      </div>
-    </div>
-
-    <!-- Baralho -->
-    <div class="deck-container" id="deckSection">
-      <h4>Selecione a sua estimativa (<span id="deckOwnerLabel">Dev</span>):</h4>
-      <div class="cards-row" id="cardsDeck"></div>
-    </div>
-
-    <!-- Rodapé -->
-    <footer class="system-footer">
-      <span>Portal de Operações • Prodesp</span>
-      <span>Criado pelo Gerente de Projetos <strong>Abner Maciel</strong></span>
-    </footer>
-  </main>
-
-  <script>
-    // Catálogo de Perfis Nominais e Senhas
-    const PROFILES = {
-      observer: {
-        role: 'observer',
-        name: 'Observador',
-        password: null,
-        fixedUid: null
-      },
-      dev_gabriel: {
-        role: 'dev',
-        name: 'Gabriel Ramos',
-        password: 'GAb17894',
-        fixedUid: 'dev_gabriel_ramos'
-      },
-      dev_guilherme: {
-        role: 'dev',
-        name: 'Guilherme Eubank',
-        password: 'GUi27894',
-        fixedUid: 'dev_guilherme_eubank'
-      },
-      dev_paulo: {
-        role: 'dev',
-        name: 'Paulo Bernardino',
-        password: 'PAu37894',
-        fixedUid: 'dev_paulo_bernardino'
-      },
-      dev_alan: {
-        role: 'dev',
-        name: 'Alan Raposo',
-        password: 'ALa47894',
-        fixedUid: 'dev_alan_raposo'
-      },
-      analyst: {
-        role: 'analyst',
-        name: 'Analista Requisitos / QA',
-        password: 'Reqqa2026@',
-        fixedUid: 'analyst_qa_prodesp'
-      },
-      facilitator: {
-        role: 'facilitator',
-        name: 'Abner Maciel (GP)',
-        password: 'A4dmti7894@',
-        fixedUid: 'gp_abner_maciel'
-      }
-    };
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyAsBY2yYno5HMaFkmiDAZfKCTtLjZYikPA",
-      authDomain: "planningpoker-e2caa.firebaseapp.com",
-      databaseURL: "https://planningpoker-e2caa-default-rtdb.firebaseio.com",
-      projectId: "planningpoker-e2caa",
-      storageBucket: "planningpoker-e2caa.firebasestorage.app",
-      messagingSenderId: "153909141932",
-      appId: "1:153909141932:web:f6b042db4bbd48c9cf1a09",
-      measurementId: "G-YWFE7JBCZB"
-    };
-
-    firebase.initializeApp(firebaseConfig);
-    const db = firebase.database();
-    const roomRef = db.ref('rooms/sprint14');
-
-    const DECKS = {
-      modified_fibonacci: ['0', '½', '1', '2', '3', '5', '8', '13', '20', '40', '100', '?', '☕'],
-      standard_fibonacci: ['0', '1', '2', '3', '5', '8', '13', '21', '34', '55', '89', '?', '☕'],
-      powers_of_2: ['0', '1', '2', '4', '8', '16', '32', '64', '?', '☕'],
-      t_shirt: ['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL', '?', '☕']
-    };
-
-    let config = {
-      gameName: 'Sprint 14 — Portal Operações',
-      cardSet: 'modified_fibonacci',
-      hourMultiplier: 2,
-      allowChange: true,
-      calcScore: true
-    };
-
-    let gameState = {
-      activeStory: 'Aguardando seleção...',
-      activeStoryKey: null,
-      stories: {},
-      revealed: false,
-      players: {}
-    };
-
-    // Restaura perfil salvo ou inicia como Observador por segurança
-    let currentProfileKey = localStorage.getItem('poker_profile_key');
-    if (!currentProfileKey || !PROFILES[currentProfileKey]) {
-      currentProfileKey = 'observer';
-    }
-
-    let previousProfileKey = currentProfileKey;
-    let pendingProfileKey = null;
-
-    let myRole = PROFILES[currentProfileKey].role;
-    let myName = PROFILES[currentProfileKey].name;
-    let myId = PROFILES[currentProfileKey].fixedUid || (localStorage.getItem('poker_obs_uid') || 'obs_' + Math.floor(Math.random() * 10000));
-    if (!PROFILES[currentProfileKey].fixedUid) {
-      localStorage.setItem('poker_obs_uid', myId);
-    }
-
-    let myVote = null;
-    let currentCalculatedConsensus = null;
-    let timerInterval = null;
-
-    document.getElementById('userProfileSelect').value = currentProfileKey;
-
-    // Presença em Tempo Real
-    const amOnline = db.ref('.info/connected');
-    let myPlayerRef = roomRef.child('players/' + myId);
-
-    amOnline.on('value', (snapshot) => {
-      if (snapshot.val() === true) {
-        myPlayerRef.onDisconnect().remove();
-        syncMyPlayer();
-      }
-    });
-
-    roomRef.child('config').on('value', (snapshot) => {
-      const cfg = snapshot.val();
-      if (cfg) {
-        config = { ...config, ...cfg };
-        applyConfig();
-      }
-    });
-
-    roomRef.child('timer').on('value', (snapshot) => {
-      const timerData = snapshot.val();
-      if (timerData) {
-        renderTimer(timerData.seconds, timerData.running);
-      } else {
-        renderTimer(0, false);
-      }
-    });
-
-    roomRef.on('value', (snapshot) => {
-      const data = snapshot.val();
-      if (data) {
-        if (data.config) config = { ...config, ...data.config };
-        gameState.stories = data.stories || {};
-        gameState.activeStory = data.activeStory || 'Aguardando seleção...';
-        gameState.activeStoryKey = data.activeStoryKey || null;
-        gameState.revealed = data.revealed || false;
-        gameState.players = data.players || {};
-
-        if (gameState.players[myId]) {
-          myVote = gameState.players[myId].vote;
-        }
-
-        applyConfig();
-        renderStories();
-        renderTable();
-        syncQaBoxFields();
-      }
-    });
-
-    function onProfileSelectChange() {
-      const selectedKey = document.getElementById('userProfileSelect').value;
-      const profile = PROFILES[selectedKey];
-      if (!profile) return;
-
-      if (profile.password) {
-        pendingProfileKey = selectedKey;
-        document.getElementById('pwdModalTitle').innerText = `🔒 Acesso: ${profile.name}`;
-        document.getElementById('pwdModalPrompt').innerText = `Digite a senha de ${profile.name}:`;
-        openAuthModal();
-      } else {
-        switchActiveProfile(selectedKey);
-      }
-    }
-
-    function openAuthModal() {
-      document.getElementById('passwordError').style.display = 'none';
-      document.getElementById('inputRolePassword').value = '';
-      document.getElementById('passwordModal').classList.add('active');
-      setTimeout(() => document.getElementById('inputRolePassword').focus(), 150);
-    }
-
-    function submitRolePassword() {
-      const pass = document.getElementById('inputRolePassword').value;
-      const targetProfile = PROFILES[pendingProfileKey];
-
-      if (targetProfile && pass === targetProfile.password) {
-        document.getElementById('passwordModal').classList.remove('active');
-        switchActiveProfile(pendingProfileKey);
-      } else {
-        document.getElementById('passwordError').style.display = 'block';
-      }
-    }
-
-    function cancelPassword() {
-      document.getElementById('passwordModal').classList.remove('active');
-      document.getElementById('userProfileSelect').value = previousProfileKey;
-    }
-
-    function switchActiveProfile(newKey) {
-      // Remove o registro antigo da mesa antes de trocar de identidade
-      if (myPlayerRef) {
-        myPlayerRef.remove();
-      }
-
-      currentProfileKey = newKey;
-      previousProfileKey = newKey;
-      localStorage.setItem('poker_profile_key', newKey);
-
-      const profile = PROFILES[newKey];
-      myRole = profile.role;
-      myName = profile.name;
-      myId = profile.fixedUid || (localStorage.getItem('poker_obs_uid') || 'obs_' + Math.floor(Math.random() * 10000));
-      myVote = null;
-
-      myPlayerRef = roomRef.child('players/' + myId);
-      myPlayerRef.onDisconnect().remove();
-
-      applyRolePermissions();
-      syncMyPlayer();
-    }
-
-    function applyRolePermissions() {
-      const isGP = (myRole === 'facilitator');
-      const isAnalyst = (myRole === 'analyst');
-      
-      document.getElementById('activeUserBadge').innerText = `👤 ${myName}`;
-      document.getElementById('deckOwnerLabel').innerText = myName;
-
-      document.getElementById('btnOpenConfig').style.display = isGP ? 'inline-block' : 'none';
-      document.getElementById('btnQuickRename').style.display = isGP ? 'inline-block' : 'none';
-      document.getElementById('adminTableActions').style.display = isGP ? 'flex' : 'none';
-      document.getElementById('storyInputSection').style.display = isGP ? 'block' : 'none';
-      document.getElementById('gpTimerControls').style.display = isGP ? 'inline-flex' : 'none';
-      document.getElementById('qaControlBox').classList.toggle('active', isAnalyst || isGP);
-
-      renderDeck();
-    }
-
-    function quickRenameSprint() {
-      if (myRole !== 'facilitator') return;
-      const currentName = config.gameName && config.gameName.trim() !== '' ? config.gameName : 'Sprint 14 — Portal Operações';
-      const newName = prompt('Digite o novo nome da Sprint:', currentName);
-      if (newName && newName.trim() !== '') {
-        config.gameName = newName.trim();
-        document.getElementById('headerGameName').innerText = config.gameName;
-        roomRef.child('config/gameName').set(config.gameName);
-      }
-    }
-
-    function openConfigModal() {
-      if (myRole !== 'facilitator') return;
-      document.getElementById('cfgGameName').value = (config.gameName && config.gameName.trim() !== '') ? config.gameName : 'Sprint 14 — Portal Operações';
-      document.getElementById('cfgCardSet').value = config.cardSet;
-      document.getElementById('cfgHourMultiplier').value = config.hourMultiplier;
-      document.getElementById('cfgAllowChange').checked = config.allowChange;
-      document.getElementById('cfgCalcScore').checked = config.calcScore;
-      document.getElementById('configModal').classList.add('active');
-    }
-
-    function closeConfigModal() {
-      document.getElementById('configModal').classList.remove('active');
-    }
-
-    function saveConfig() {
-      if (myRole !== 'facilitator') return;
-
-      const typedName = document.getElementById('cfgGameName').value.trim();
-      config.gameName = typedName !== '' ? typedName : 'Sprint 14 — Portal Operações';
-      config.cardSet = document.getElementById('cfgCardSet').value;
-      config.hourMultiplier = parseFloat(document.getElementById('cfgHourMultiplier').value) || 2;
-      config.allowChange = document.getElementById('cfgAllowChange').checked;
-      config.calcScore = document.getElementById('cfgCalcScore').checked;
-
-      roomRef.child('config').set(config);
-      applyConfig();
-      closeConfigModal();
-    }
-
-    function applyConfig() {
-      const displayTitle = (config.gameName && config.gameName.trim() !== '') ? config.gameName : 'Sprint 14 — Portal Operações';
-      document.getElementById('headerGameName').innerText = displayTitle;
-      document.getElementById('lblMultiplier').innerText = config.hourMultiplier;
-      renderDeck();
-    }
-
-    function toggleSidebar() {
-      const sb = document.getElementById('mainSidebar');
-      sb.classList.toggle('collapsed');
-      document.getElementById('btnExpandSidebar').style.display = sb.classList.contains('collapsed') ? 'inline-flex' : 'none';
-    }
-
-    function parseCard(val) {
-      if (val === '½') return 0.5;
-      const parsed = parseFloat(val);
-      return isNaN(parsed) ? NaN : parsed;
-    }
-
-    function syncMyPlayer() {
-      myPlayerRef.set({
-        id: myId,
-        name: myName,
-        role: myRole,
-        vote: myVote
-      });
-    }
-
-    function selectCard(val) {
-      if (myRole !== 'dev') return;
-      
-      const activeStory = gameState.activeStoryKey ? gameState.stories[gameState.activeStoryKey] : null;
-      if (!activeStory || !activeStory.pdfData) {
-        alert('Esta história ainda está aguardando o upload do PDF de requisitos pelo Analista.');
-        return;
-      }
-
-      if (gameState.revealed && !config.allowChange) return;
-
-      myVote = (myVote === val) ? null : val;
-      syncMyPlayer();
-    }
-
-    function renderDeck() {
-      const container = document.getElementById('cardsDeck');
-      container.innerHTML = '';
-      if (myRole !== 'dev') {
-        document.getElementById('deckSection').style.display = 'none';
-        return;
-      }
-      document.getElementById('deckSection').style.display = 'block';
-
-      const activeDeck = DECKS[config.cardSet] || DECKS.modified_fibonacci;
-
-      activeDeck.forEach(cardVal => {
-        const div = document.createElement('div');
-        div.className = `deck-card ${myVote === cardVal ? 'selected' : ''}`;
-        
-        let hoursHint = '';
-        const numVal = parseCard(cardVal);
-        if (!isNaN(numVal)) {
-          hoursHint = `<span>${numVal * config.hourMultiplier}h Dev</span>`;
-        }
-
-        div.innerHTML = `${cardVal}${hoursHint}`;
-        div.onclick = () => selectCard(cardVal);
-        container.appendChild(div);
-      });
-    }
-
-    function startTimer(seconds) {
-      if (myRole !== 'facilitator') return;
-      roomRef.child('timer').set({ seconds: seconds, running: true });
-      clearInterval(timerInterval);
-      let s = seconds;
-      timerInterval = setInterval(() => {
-        s--;
-        if (s <= 0) {
-          clearInterval(timerInterval);
-          roomRef.child('timer').set({ seconds: 0, running: false });
-        } else {
-          roomRef.child('timer/seconds').set(s);
-        }
-      }, 1000);
-    }
-
-    function stopTimer() {
-      if (myRole !== 'facilitator') return;
-      clearInterval(timerInterval);
-      roomRef.child('timer/running').set(false);
-    }
-
-    function renderTimer(seconds, running) {
-      const disp = document.getElementById('timerDisplay');
-      const mins = Math.floor(seconds / 60);
-      const secs = seconds % 60;
-      disp.innerText = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-      disp.classList.toggle('urgent', seconds > 0 && seconds <= 15);
-    }
-
-    function openPdfDocument(storyKey) {
-      const story = gameState.stories[storyKey];
-      if (!story || !story.pdfData) {
-        alert('Documento PDF não anexado.');
-        return;
-      }
-      document.getElementById('pdfViewerTitle').innerText = `📄 ${story.pdfFileName || 'Requisitos da Demanda'}`;
-      document.getElementById('pdfViewerIframe').src = story.pdfData;
-      document.getElementById('pdfViewerModal').classList.add('active');
-    }
-
-    function closePdfModal() {
-      document.getElementById('pdfViewerModal').classList.remove('active');
-      document.getElementById('pdfViewerIframe').src = "";
-    }
-
-    function syncQaBoxFields() {
-      if (!gameState.activeStoryKey || !gameState.stories[gameState.activeStoryKey]) {
-        document.getElementById('qaSelectedStoryName').innerText = 'Selecione uma tarefa à esquerda para gerenciar';
-        document.getElementById('inputQaPdfFile').value = '';
-        document.getElementById('lblCurrentPdfName').innerText = '';
-        document.getElementById('inputQaAcceptance').value = '';
-        document.getElementById('inputQaTestHours').value = '';
-        return;
-      }
-
-      const curStory = gameState.stories[gameState.activeStoryKey];
-      document.getElementById('qaSelectedStoryName').innerText = `Editando: ${curStory.title}`;
-      document.getElementById('lblCurrentPdfName').innerText = curStory.pdfFileName ? `Anexo atual: ${curStory.pdfFileName}` : 'Nenhum PDF anexado';
-      document.getElementById('inputQaAcceptance').value = curStory.acceptanceCriteria || '';
-      document.getElementById('inputQaTestHours').value = (curStory.qaHours !== undefined && curStory.qaHours !== null) ? curStory.qaHours : '';
-    }
-
-    function saveRequirementsAndQA() {
-      if (myRole !== 'analyst' && myRole !== 'facilitator') {
-        alert('Permissão restrita ao Analista de Requisitos/QA ou GP.');
-        return;
-      }
-      if (!gameState.activeStoryKey) {
-        alert('Selecione primeiro uma história na lista lateral.');
-        return;
-      }
-
-      const fileInput = document.getElementById('inputQaPdfFile');
-      const file = fileInput.files[0];
-      const qaHoursVal = document.getElementById('inputQaTestHours').value.trim();
-      const qaHours = qaHoursVal !== '' ? (parseFloat(qaHoursVal) || 0) : null;
-      const acceptance = document.getElementById('inputQaAcceptance').value.trim();
-      const curStory = gameState.stories[gameState.activeStoryKey] || {};
-
-      const updateData = {
-        acceptanceCriteria: acceptance,
-        qaHours: qaHours,
-        totalHours: (curStory.points !== undefined && curStory.points !== null) ? ((curStory.hours || 0) + (qaHours || 0)) : null
-      };
-
-      if (file) {
-        if (file.type !== 'application/pdf') {
-          alert('Por favor, selecione exclusivamente um arquivo PDF.');
-          return;
-        }
-
-        const reader = new FileReader();
-        reader.onload = function(e) {
-          updateData.pdfData = e.target.result;
-          updateData.pdfFileName = file.name;
-
-          roomRef.child(`stories/${gameState.activeStoryKey}`).update(updateData);
-          alert('PDF e dados de QA salvos e liberados com sucesso!');
-          fileInput.value = '';
-        };
-        reader.readAsDataURL(file);
-      } else {
-        roomRef.child(`stories/${gameState.activeStoryKey}`).update(updateData);
-        alert('Dados da demanda atualizados com sucesso!');
-      }
-    }
-
-    function renderTable() {
-      const container = document.getElementById('playersGrid');
-      container.innerHTML = '';
-
-      const devs = Object.values(gameState.players).filter(p => p.role === 'dev');
-      let votedCount = 0;
-      let numericVotes = [];
-      let playerVotesMap = [];
-
-      devs.forEach(player => {
-        const hasVoted = player.vote !== null && player.vote !== undefined;
-        if (hasVoted) votedCount++;
-
-        const card = document.createElement('div');
-        card.className = `player-card ${hasVoted ? 'has-voted' : ''} ${gameState.revealed ? 'revealed' : ''}`;
-
-        let display = '';
-        if (gameState.revealed) {
-          display = player.vote || '-';
-          const n = parseCard(player.vote);
-          if (!isNaN(n)) {
-            numericVotes.push(n);
-            playerVotesMap.push({ name: player.name, vote: n });
-          }
-        } else if (hasVoted) {
-          display = '✓';
-        }
-
-        card.innerHTML = `<div class="card-box">${display}</div><span class="player-name">${player.name}</span>`;
-        container.appendChild(card);
-      });
-
-      document.getElementById('statVoted').innerText = `${votedCount}/${devs.length}`;
-
-      const allDevsVoted = devs.length > 0 && votedCount === devs.length;
-      const readyBanner = document.getElementById('readyNotificationBanner');
-      if (myRole === 'facilitator' && allDevsVoted && !gameState.revealed) {
-        readyBanner.style.display = 'flex';
-      } else {
-        readyBanner.style.display = 'none';
-      }
-
-      const debatePanel = document.getElementById('debatePanel');
-      const activeStory = gameState.activeStoryKey ? gameState.stories[gameState.activeStoryKey] : null;
-
-      const pdfContainer = document.getElementById('activeStoryPdfContainer');
-      const acceptanceElem = document.getElementById('activeStoryAcceptance');
-
-      if (activeStory) {
-        acceptanceElem.innerText = activeStory.acceptanceCriteria ? `Regras: ${activeStory.acceptanceCriteria}` : '';
-        if (activeStory.pdfData) {
-          pdfContainer.innerHTML = `<button type="button" class="btn btn-secondary" onclick="openPdfDocument('${gameState.activeStoryKey}')" style="font-size: 0.76rem; padding: 4px 10px;">📄 Visualizar PDF (${activeStory.pdfFileName || 'doc.pdf'})</button>`;
-        } else {
-          pdfContainer.innerHTML = `<span style="font-size: 0.72rem; color: var(--amber);">⚠️ Demanda aguardando PDF de requisitos</span>`;
-        }
-      } else {
-        acceptanceElem.innerText = '';
-        pdfContainer.innerHTML = '';
-      }
-
-      if (gameState.revealed && numericVotes.length > 0 && config.calcScore) {
-        const sum = numericVotes.reduce((a, b) => a + b, 0);
-        const avg = (sum / numericVotes.length).toFixed(1);
-        
-        const counts = {};
-        numericVotes.forEach(v => counts[v] = (counts[v] || 0) + 1);
-        const consensus = Object.keys(counts).reduce((a, b) => counts[a] > counts[b] ? a : b);
-        currentCalculatedConsensus = consensus;
-
-        const devHours = consensus * config.hourMultiplier;
-        const qaHours = (activeStory && activeStory.qaHours) ? activeStory.qaHours : 0;
-        const totalDemanda = devHours + qaHours;
-
-        document.getElementById('statConsensus').innerText = `${consensus} pts (${devHours}h)`;
-        document.getElementById('statQaHours').innerText = activeStory && activeStory.qaHours !== undefined && activeStory.qaHours !== null ? `${activeStory.qaHours}h` : '-';
-        document.getElementById('statTotalHours').innerText = `${totalDemanda}h Total`;
-
-        const minVal = Math.min(...numericVotes);
-        const maxVal = Math.max(...numericVotes);
-        const minDevs = playerVotesMap.filter(p => p.vote === minVal).map(p => p.name).join(', ');
-        const maxDevs = playerVotesMap.filter(p => p.vote === maxVal).map(p => p.name).join(', ');
-
-        document.getElementById('minVoteDevs').innerText = minDevs || '-';
-        document.getElementById('minVoteVal').innerText = `${minVal} pts`;
-        document.getElementById('maxVoteDevs').innerText = maxDevs || '-';
-        document.getElementById('maxVoteVal').innerText = `${maxVal} pts`;
-        document.getElementById('debateAvgAdoption').innerText = `Média: ${avg} pts | Consenso: ${consensus} pts`;
-
-        if (minVal === maxVal) {
-          document.getElementById('debateScriptText').innerHTML = `🎉 <strong>Unanimidade total!</strong> Todo o time pontuou em <strong>${minVal} pontos</strong>.`;
-          if (typeof confetti === 'function') confetti({ particleCount: 80, spread: 70, origin: { y: 0.6 } });
-        } else {
-          document.getElementById('debateScriptText').innerHTML = `Alinhe com <strong>${minDevs}</strong> (${minVal} pts) e <strong>${maxDevs}</strong> (${maxVal} pts). Desejam ajustar?`;
-        }
-
-        debatePanel.classList.toggle('active', myRole === 'facilitator');
-      } else {
-        currentCalculatedConsensus = null;
-        document.getElementById('statConsensus').innerText = '-';
-        document.getElementById('statQaHours').innerText = activeStory && activeStory.qaHours !== undefined && activeStory.qaHours !== null ? `${activeStory.qaHours}h` : '-';
-        document.getElementById('statTotalHours').innerText = activeStory && activeStory.totalHours !== undefined && activeStory.totalHours !== null ? `${activeStory.totalHours}h` : '-';
-        debatePanel.classList.remove('active');
-      }
-
-      document.getElementById('btnReveal').innerText = gameState.revealed ? 'Ocultar Cartas' : 'Revelar Cartas';
-      document.getElementById('activeStoryTitle').innerText = gameState.activeStory;
-    }
-
-    function toggleReveal() {
-      if (myRole !== 'facilitator') return;
-      roomRef.child('revealed').set(!gameState.revealed);
-    }
-
-    function resetRound() {
-      if (myRole !== 'facilitator') return;
-      const updates = { revealed: false };
-      Object.keys(gameState.players).forEach(id => {
-        updates['players/' + id + '/vote'] = null;
-      });
-      roomRef.update(updates);
-      stopTimer();
-    }
-
-    function allowDevsToAdjust() {
-      if (myRole !== 'facilitator') return;
-      roomRef.child('config/allowChange').set(true);
-      alert('Votos reabertos! Desenvolvedores podem alterar os palpites.');
-    }
-
-    function assignScoreToCurrentStory() {
-      if (myRole !== 'facilitator') return;
-      if (!gameState.activeStoryKey) {
-        alert('Selecione primeiro uma história.');
-        return;
-      }
-      if (!currentCalculatedConsensus) {
-        alert('Aguarde os votos serem revelados para salvar.');
-        return;
-      }
-
-      const curStory = gameState.stories[gameState.activeStoryKey] || {};
-      const points = currentCalculatedConsensus;
-      const devHours = points * config.hourMultiplier;
-      const qaHours = curStory.qaHours || 0;
-      const totalHours = devHours + qaHours;
-
-      roomRef.child(`stories/${gameState.activeStoryKey}`).update({
-        points: points,
-        hours: devHours,
-        totalHours: totalHours
-      });
-
-      alert(`Demanda pontuada: ${points} pts (${devHours}h Dev + ${qaHours}h QA = ${totalHours}h Total)!`);
-    }
-
-    function addStories() {
-      if (myRole !== 'facilitator') {
-        alert('Você precisa estar no perfil Facilitador / GP para cadastrar.');
-        return;
-      }
-      const inputEl = document.getElementById('storyInput');
-      const text = inputEl.value.trim();
-      if (!text) {
-        alert('Digite ou cole o nome da demanda antes de clicar em Carregar.');
-        return;
-      }
-
-      const lines = text.split('\n').map(l => l.trim()).filter(l => l !== '');
-      lines.forEach(item => {
-        const newRef = roomRef.child('stories').push();
-        const storyObj = { 
-          title: item, 
-          points: null, 
-          hours: null,
-          pdfData: null,
-          pdfFileName: null,
-          acceptanceCriteria: null,
-          qaHours: null,
-          totalHours: null
-        };
-        
-        gameState.stories[newRef.key] = storyObj;
-        newRef.set(storyObj).catch(err => {
-          alert('Erro ao gravar no banco de dados: ' + err.message);
-        });
-      });
-
-      inputEl.value = '';
-      renderStories();
-    }
-
-    function clearBacklog() {
-      if (myRole !== 'facilitator') return;
-      if (confirm('Tem certeza de que deseja limpar todas as histórias da Sprint?')) {
-        roomRef.child('stories').remove();
-        roomRef.child('activeStory').set('Aguardando seleção...');
-        roomRef.child('activeStoryKey').set(null);
-        gameState.stories = {};
-        renderStories();
-        resetRound();
-      }
-    }
-
-    function exportSprintReport() {
-      const stories = Object.values(gameState.stories);
-      if (stories.length === 0) {
-        alert('Nenhuma demanda cadastrada para exportação.');
-        return;
-      }
-
-      let csv = 'Demanda;Criterios de Aceite;Pontos Dev;Horas Dev;Horas QA;Total Horas Demanda;Status\n';
-      stories.forEach(s => {
-        const status = s.totalHours ? 'Estimada' : (s.pdfData ? 'Pronta para Voto' : 'Aguardando Requisitos');
-        csv += `"${(s.title || '').replace(/"/g, '""')}";"${(s.acceptanceCriteria || '').replace(/"/g, '""')}";"${s.points || '-'}";"${s.hours || '-'}";"${s.qaHours || '-'}";"${s.totalHours || '-'}";"${status}"\n`;
-      });
-
-      const blob = new Blob(["\ufeff" + csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `Relatorio_Sprint_${(config.gameName || 'Sprint14').replace(/[^a-zA-Z0-9]/g, '_')}.csv`;
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function renderStories() {
-      const ul = document.getElementById('storyList');
-      ul.innerHTML = '';
-      
-      Object.entries(gameState.stories).forEach(([key, story]) => {
-        if (!story || !story.title) return;
-        const li = document.createElement('li');
-        li.className = `story-item ${gameState.activeStoryKey === key ? 'active' : ''}`;
-        
-        let statusBadge = '';
-        if (!story.pdfData) {
-          statusBadge = '<span class="badge-status badge-pending">Aguardando PDF</span>';
-        } else if (story.points === null || story.points === undefined) {
-          statusBadge = '<span class="badge-status badge-ready">Pronta para Votação</span>';
-        } else {
-          statusBadge = `<span class="badge-status badge-done">✓ ${story.totalHours || story.hours}h Total (Dev ${story.hours}h + QA ${story.qaHours || 0}h)</span>`;
-        }
-
-        let pdfButton = '';
-        if (story.pdfData) {
-          pdfButton = `<button type="button" class="badge-pdf-button" onclick="event.stopPropagation(); openPdfDocument('${key}');">📄 ${story.pdfFileName || 'PDF Anexo'}</button>`;
-        }
-
-        li.innerHTML = `
-          <div><strong>${story.title}</strong></div>
-          <div class="story-meta">
-            ${statusBadge}
-            ${pdfButton}
-          </div>
-        `;
-
-        li.onclick = () => {
-          if (myRole === 'facilitator' || myRole === 'analyst') {
-            roomRef.child('activeStory').set(story.title);
-            roomRef.child('activeStoryKey').set(key);
-            if (myRole === 'facilitator') resetRound();
-          }
-        };
-        ul.appendChild(li);
-      });
-    }
-
-    applyRolePermissions();
-    syncMyPlayer();
-  </script>
-</body>
-</html>
+    <div class="modal-box modal-
