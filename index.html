@@ -15,10 +15,10 @@
   <style>
     :root {
       --bg-gradient: radial-gradient(circle at 10% 20%, #1e1136 0%, #0b0f1d 50%, #05070e 100%);
-      --surface-glass: rgba(22, 27, 46, 0.78);
-      --surface-glass-card: rgba(33, 41, 71, 0.65);
-      --surface-glass-hover: rgba(56, 73, 128, 0.7);
-      --border-subtle: rgba(56, 189, 248, 0.2);
+      --surface-glass: rgba(22, 27, 46, 0.85);
+      --surface-glass-card: rgba(33, 41, 71, 0.75);
+      --surface-glass-hover: rgba(56, 73, 128, 0.8);
+      --border-subtle: rgba(56, 189, 248, 0.25);
       --border-active: rgba(236, 72, 153, 0.7);
       
       --cyan: #00f2fe;
@@ -42,21 +42,18 @@
       display: flex; 
       height: 100vh; 
       overflow: hidden; 
-      position: relative;
     }
 
     /* Barra Lateral */
     aside { 
       width: 360px; 
       background: var(--surface-glass); 
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
       border-right: 1px solid var(--border-subtle); 
       display: flex; 
       flex-direction: column; 
       box-shadow: 10px 0 30px rgba(0, 0, 0, 0.5);
-      z-index: 10;
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 20;
+      transition: margin-left 0.3s ease;
     }
 
     aside.collapsed {
@@ -66,7 +63,7 @@
     .sidebar-header { 
       padding: 18px 20px; 
       border-bottom: 1px solid var(--border-subtle); 
-      background: linear-gradient(180deg, rgba(157, 78, 221, 0.12) 0%, transparent 100%);
+      background: linear-gradient(180deg, rgba(157, 78, 221, 0.15) 0%, transparent 100%);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -83,27 +80,27 @@
     }
 
     .story-input-container { 
-      padding: 12px 18px; 
+      padding: 14px 18px; 
       border-bottom: 1px solid var(--border-subtle); 
+      background: rgba(10, 15, 30, 0.4);
     }
 
     textarea { 
       width: 100%; 
-      height: 65px; 
-      background: rgba(10, 15, 30, 0.85); 
+      height: 75px; 
+      background: #0a0f1e; 
       border: 1px solid var(--border-subtle); 
       border-radius: 10px; 
-      color: var(--text); 
+      color: #ffffff; 
       padding: 10px; 
       resize: none; 
-      font-size: 0.82rem; 
+      font-size: 0.85rem; 
       outline: none; 
-      transition: all 0.3s ease;
     }
 
     textarea:focus { 
       border-color: var(--cyan); 
-      box-shadow: 0 0 15px var(--cyan-glow);
+      box-shadow: 0 0 12px var(--cyan-glow);
     }
 
     .btn { 
@@ -111,21 +108,20 @@
       background: linear-gradient(135deg, #00f2fe 0%, #4facfe 50%, #9d4edd 100%); 
       color: #030712; 
       border: none; 
-      padding: 8px 14px; 
+      padding: 9px 14px; 
       font-weight: 700; 
       border-radius: 9px; 
-      transition: all 0.25s ease; 
+      transition: transform 0.2s ease, box-shadow 0.2s ease; 
       box-shadow: 0 4px 15px rgba(0, 242, 254, 0.3);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
       font-size: 0.82rem;
-      text-decoration: none;
     }
 
     .btn:hover { 
-      transform: translateY(-2px); 
+      transform: translateY(-1px); 
       box-shadow: 0 6px 20px rgba(157, 78, 221, 0.5);
       color: #fff;
     }
@@ -150,16 +146,15 @@
     }
 
     .btn-danger {
-      background: linear-gradient(135deg, rgba(244, 63, 94, 0.2), rgba(244, 63, 94, 0.4));
+      background: rgba(244, 63, 94, 0.25);
       color: #fca5a5;
-      border: 1px solid rgba(244, 63, 94, 0.35);
+      border: 1px solid rgba(244, 63, 94, 0.4);
       box-shadow: none;
     }
 
-    .btn-amber {
-      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-      color: #05070e;
-      box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+    .btn-danger:hover {
+      background: #f43f5e;
+      color: #fff;
     }
 
     .story-list { 
@@ -176,21 +171,19 @@
       border: 1px solid var(--border-subtle); 
       margin-bottom: 10px; 
       cursor: pointer; 
-      font-size: 0.83rem;
-      transition: all 0.25s ease;
-      position: relative;
+      font-size: 0.84rem;
+      transition: all 0.2s ease;
     }
 
     .story-item:hover { 
       border-color: var(--cyan); 
-      background: rgba(0, 242, 254, 0.08); 
-      transform: translateX(3px);
+      background: rgba(0, 242, 254, 0.12); 
     }
 
     .story-item.active { 
       border-color: var(--pink); 
-      background: linear-gradient(90deg, rgba(255, 0, 127, 0.15) 0%, rgba(157, 78, 221, 0.12) 100%);
-      box-shadow: 0 0 15px rgba(255, 0, 127, 0.2);
+      background: linear-gradient(90deg, rgba(255, 0, 127, 0.2) 0%, rgba(157, 78, 221, 0.15) 100%);
+      box-shadow: 0 0 15px rgba(255, 0, 127, 0.25);
     }
 
     .story-meta {
@@ -209,32 +202,15 @@
       text-transform: uppercase;
     }
 
-    .badge-pending {
-      background: rgba(245, 158, 11, 0.2);
-      border: 1px solid var(--amber);
-      color: #fcd34d;
-    }
-
-    .badge-ready {
-      background: rgba(0, 242, 254, 0.2);
-      border: 1px solid var(--cyan);
-      color: #67e8f9;
-    }
-
-    .badge-done {
-      background: rgba(16, 185, 129, 0.2);
-      border: 1px solid var(--emerald);
-      color: #6ee7b7;
-    }
+    .badge-pending { background: rgba(245, 158, 11, 0.2); border: 1px solid var(--amber); color: #fcd34d; }
+    .badge-ready { background: rgba(0, 242, 254, 0.2); border: 1px solid var(--cyan); color: #67e8f9; }
+    .badge-done { background: rgba(16, 185, 129, 0.2); border: 1px solid var(--emerald); color: #6ee7b7; }
 
     .badge-pdf-button {
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       color: var(--cyan);
       cursor: pointer;
       text-decoration: underline;
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
       background: none;
       border: none;
       font-weight: 600;
@@ -257,7 +233,6 @@
       flex-direction: column; 
       padding: 18px 28px; 
       overflow-y: auto; 
-      position: relative;
     }
 
     header { 
@@ -269,11 +244,7 @@
       border-bottom: 1px solid var(--border-subtle); 
     }
 
-    .brand-section {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
+    .brand-section { display: flex; align-items: center; gap: 14px; }
 
     .logo-container {
       display: flex;
@@ -283,7 +254,6 @@
       padding: 6px 12px;
       border-radius: 12px;
       border: 1px solid rgba(157, 78, 221, 0.3);
-      box-shadow: 0 0 15px rgba(157, 78, 221, 0.2);
     }
 
     .logo-prodesp {
@@ -294,6 +264,12 @@
       mix-blend-mode: screen;
     }
 
+    .room-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
     .room-info h1 { 
       font-size: 1.3rem; 
       font-weight: 800;
@@ -302,36 +278,38 @@
       -webkit-text-fill-color: transparent;
     }
 
-    .user-profile { 
-      display: flex; 
-      align-items: center; 
-      gap: 10px; 
+    .btn-edit-title {
+      background: rgba(0, 242, 254, 0.12);
+      border: 1px solid rgba(0, 242, 254, 0.35);
+      color: var(--cyan);
+      border-radius: 6px;
+      padding: 3px 7px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
     }
 
+    .btn-edit-title:hover {
+      background: var(--cyan);
+      color: #030712;
+    }
+
+    .user-profile { display: flex; align-items: center; gap: 10px; }
+
     select, input[type="text"], input[type="number"], input[type="password"] { 
-      background: rgba(15, 23, 42, 0.85); 
+      background: #0f172a; 
       border: 1px solid var(--border-subtle); 
       color: var(--text); 
       padding: 8px 12px; 
       border-radius: 9px; 
       outline: none; 
       font-size: 0.84rem;
-      transition: all 0.2s ease;
     }
 
-    select:focus, input:focus {
-      border-color: var(--cyan);
-      box-shadow: 0 0 10px var(--cyan-glow);
-    }
+    select:focus, input:focus { border-color: var(--cyan); }
 
-    /* Timer e Barra de Notificações */
-    .top-action-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
+    /* Timer e Notificações */
+    .top-action-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
 
     .timer-container {
       display: flex;
@@ -343,18 +321,8 @@
       padding: 6px 14px;
     }
 
-    .timer-display {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--cyan);
-      font-variant-numeric: tabular-nums;
-      min-width: 48px;
-    }
-
-    .timer-display.urgent {
-      color: var(--danger);
-      animation: pulseGlow 0.8s infinite alternate;
-    }
+    .timer-display { font-size: 1.15rem; font-weight: 800; color: var(--cyan); min-width: 48px; }
+    .timer-display.urgent { color: var(--danger); animation: pulseGlow 0.8s infinite alternate; }
 
     .ready-banner {
       flex: 1;
@@ -364,7 +332,7 @@
       gap: 8px;
       padding: 8px 14px;
       border-radius: 10px;
-      background: linear-gradient(90deg, rgba(245, 158, 11, 0.2), rgba(236, 72, 153, 0.25));
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.25), rgba(236, 72, 153, 0.3));
       border: 1px solid var(--pink);
       color: #fff;
       font-weight: 700;
@@ -373,24 +341,23 @@
     }
 
     @keyframes pulseGlow {
-      from { box-shadow: 0 0 8px rgba(255, 0, 127, 0.3); transform: scale(0.995); }
-      to { box-shadow: 0 0 20px rgba(0, 242, 254, 0.6); transform: scale(1.005); }
+      from { box-shadow: 0 0 8px rgba(255, 0, 127, 0.3); }
+      to { box-shadow: 0 0 20px rgba(0, 242, 254, 0.6); }
     }
 
     /* Painel do Analista de Requisitos */
     .qa-box {
       display: none;
-      background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.95));
+      background: rgba(20, 28, 48, 0.95);
       border: 1px solid var(--cyan);
       border-radius: 14px;
       padding: 14px 18px;
       margin-bottom: 12px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
     }
 
     .qa-box.active { display: block; }
     .qa-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .qa-header h4 { font-size: 0.88rem; color: var(--cyan); text-transform: uppercase; letter-spacing: 0.5px; }
+    .qa-header h4 { font-size: 0.88rem; color: var(--cyan); text-transform: uppercase; }
 
     .qa-form-grid {
       display: grid;
@@ -404,11 +371,10 @@
       width: 100%;
       font-size: 0.78rem;
       color: var(--text-muted);
-      background: rgba(10, 15, 30, 0.7);
+      background: #0a0f1e;
       padding: 6px;
       border: 1px dashed var(--border-subtle);
       border-radius: 8px;
-      cursor: pointer;
     }
 
     /* Mesa Central */
@@ -417,79 +383,42 @@
       flex-direction: column; 
       align-items: center; 
       justify-content: center; 
-      background: radial-gradient(ellipse at center, rgba(79, 70, 229, 0.22) 0%, rgba(15, 23, 42, 0.8) 75%); 
-      backdrop-filter: blur(25px);
-      border: 2px solid rgba(157, 78, 221, 0.3); 
+      background: radial-gradient(ellipse at center, rgba(79, 70, 229, 0.25) 0%, rgba(15, 23, 42, 0.85) 75%); 
+      border: 2px solid rgba(157, 78, 221, 0.35); 
       border-radius: 20px; 
       padding: 20px 16px; 
       min-height: 220px; 
-      position: relative; 
-      margin-bottom: 12px; 
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 35px rgba(157, 78, 221, 0.15);
-    }
-
-    .current-topic { text-align: center; margin-bottom: 14px; max-width: 80%; }
-    .current-topic span { 
-      font-size: 0.72rem; 
-      color: var(--cyan); 
-      text-transform: uppercase; 
-      letter-spacing: 1.5px; 
-      font-weight: 700;
-    }
-    
-    .current-topic h3 { 
-      font-size: 1.15rem; 
-      color: #fff; 
-      margin-top: 4px; 
-      font-weight: 700; 
-    }
-
-    .current-topic-acceptance {
-      margin-top: 4px;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      font-style: italic;
-    }
-
-    .current-pdf-access {
-      margin-top: 6px;
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .players-grid { 
-      display: flex; 
-      flex-wrap: wrap; 
-      justify-content: center; 
-      gap: 16px; 
       margin-bottom: 12px; 
     }
 
-    .player-card { display: flex; flex-direction: column; align-items: center; gap: 6px; position: relative; }
+    .current-topic { text-align: center; margin-bottom: 14px; max-width: 85%; }
+    .current-topic span { font-size: 0.72rem; color: var(--cyan); text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700; }
+    .current-topic h3 { font-size: 1.15rem; color: #fff; margin-top: 4px; font-weight: 700; }
+    .current-topic-acceptance { margin-top: 4px; font-size: 0.78rem; color: var(--text-muted); font-style: italic; }
+    .current-pdf-access { margin-top: 6px; display: flex; gap: 10px; justify-content: center; align-items: center; }
+
+    .players-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-bottom: 12px; }
+    .player-card { display: flex; flex-direction: column; align-items: center; gap: 6px; }
     
     .player-card .card-box { 
       width: 52px; 
       height: 76px; 
-      background: rgba(255, 255, 255, 0.04); 
-      border: 2px dashed rgba(255, 255, 255, 0.2); 
+      background: rgba(255, 255, 255, 0.05); 
+      border: 2px dashed rgba(255, 255, 255, 0.25); 
       border-radius: 10px; 
       display: flex; 
       align-items: center; 
       justify-content: center; 
       font-weight: 800; 
       font-size: 1.25rem; 
-      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); 
     }
 
     .player-card.has-voted .card-box { 
       border-style: solid; 
       border-color: var(--cyan); 
-      background: linear-gradient(135deg, rgba(0, 242, 254, 0.25), rgba(79, 70, 229, 0.25)); 
+      background: rgba(0, 242, 254, 0.25); 
       color: transparent; 
-      box-shadow: 0 0 18px var(--cyan-glow);
-      transform: translateY(-4px);
+      box-shadow: 0 0 15px var(--cyan-glow);
     }
 
     .player-card.revealed .card-box { 
@@ -497,8 +426,6 @@
       color: #ffffff; 
       border-style: solid; 
       border-color: transparent;
-      box-shadow: 0 0 22px rgba(236, 72, 153, 0.55);
-      transform: translateY(-5px) scale(1.06);
     }
 
     .player-name { font-size: 0.78rem; color: #cbd5e1; font-weight: 600; }
@@ -507,10 +434,10 @@
     /* Painel de Divergências GP */
     .debate-panel {
       display: none;
-      background: linear-gradient(135deg, rgba(30, 41, 59, 0.85) 0%, rgba(15, 23, 42, 0.95) 100%);
+      background: rgba(20, 28, 48, 0.95);
       border: 1px solid var(--purple);
       border-radius: 14px;
-      padding: 12px 16px;
+      padding: 14px 18px;
       margin-bottom: 12px;
     }
 
@@ -518,71 +445,29 @@
     .debate-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
     .debate-header h4 { font-size: 0.86rem; color: var(--cyan); text-transform: uppercase; }
 
-    .debate-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1.2fr;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .debate-card {
-      background: rgba(255, 255, 255, 0.04);
-      padding: 8px 10px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .debate-card.min { border-color: rgba(56, 189, 248, 0.4); }
-    .debate-card.max { border-color: rgba(244, 63, 94, 0.4); }
+    .debate-grid { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 10px; align-items: center; }
+    .debate-card { background: rgba(255, 255, 255, 0.05); padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.1); }
+    .debate-card.min { border-color: rgba(56, 189, 248, 0.5); }
+    .debate-card.max { border-color: rgba(244, 63, 94, 0.5); }
     .debate-card span { font-size: 0.68rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; display: block; }
     .debate-card strong { font-size: 0.95rem; display: block; }
     .debate-card small { font-size: 0.72rem; color: #cbd5e1; }
-
-    .debate-script {
-      background: rgba(157, 78, 221, 0.12);
-      border-left: 3px solid var(--purple);
-      padding: 8px 10px;
-      border-radius: 0 8px 8px 0;
-      font-size: 0.75rem;
-      line-height: 1.35;
-    }
+    .debate-script { background: rgba(157, 78, 221, 0.15); border-left: 3px solid var(--purple); padding: 8px 10px; font-size: 0.75rem; line-height: 1.35; }
 
     /* Métricas */
-    .metrics-bar { 
-      display: grid; 
-      grid-template-columns: repeat(4, 1fr); 
-      gap: 12px; 
-      margin-bottom: 12px; 
-    }
-
-    .metric-item { 
-      background: var(--surface-glass); 
-      border: 1px solid var(--border-subtle); 
-      padding: 8px 12px; 
-      border-radius: 12px; 
-      text-align: center; 
-      position: relative;
-    }
-
+    .metrics-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 12px; }
+    .metric-item { background: var(--surface-glass); border: 1px solid var(--border-subtle); padding: 8px 12px; border-radius: 12px; text-align: center; position: relative; }
     .metric-item::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
     .metric-item:nth-child(1)::before { background: var(--cyan); }
     .metric-item:nth-child(2)::before { background: var(--purple); }
     .metric-item:nth-child(3)::before { background: var(--pink); }
     .metric-item:nth-child(4)::before { background: var(--emerald); }
-
     .metric-item span { display: block; font-size: 0.66rem; color: var(--text-muted); text-transform: uppercase; margin-bottom: 2px; font-weight: 600; }
     .metric-item strong { font-size: 1.2rem; font-weight: 800; }
 
     /* Deck */
     .deck-container { margin-top: auto; }
-    .deck-container h4 { 
-      font-size: 0.78rem; 
-      color: var(--cyan); 
-      margin-bottom: 6px; 
-      text-transform: uppercase; 
-      font-weight: 700;
-    }
-
+    .deck-container h4 { font-size: 0.78rem; color: var(--cyan); margin-bottom: 6px; text-transform: uppercase; font-weight: 700; }
     .cards-row { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 8px 2px; }
     
     .deck-card { 
@@ -599,91 +484,27 @@
       font-size: 1.15rem; 
       font-weight: 800; 
       color: var(--text); 
-      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); 
       user-select: none; 
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
     }
 
-    .deck-card:hover { 
-      border-color: var(--cyan); 
-      transform: translateY(-6px) scale(1.05); 
-      background: linear-gradient(180deg, rgba(0, 242, 254, 0.2) 0%, rgba(15, 23, 42, 0.8) 100%); 
-      box-shadow: 0 10px 22px var(--cyan-glow);
-    }
-
-    .deck-card.selected { 
-      background: linear-gradient(135deg, #00f2fe 0%, #4facfe 50%, #9d4edd 100%); 
-      color: #030712; 
-      transform: translateY(-6px) scale(1.06); 
-      border-color: transparent;
-      box-shadow: 0 0 25px rgba(0, 242, 254, 0.7);
-    }
-
+    .deck-card:hover { border-color: var(--cyan); transform: translateY(-4px); }
+    .deck-card.selected { background: linear-gradient(135deg, #00f2fe 0%, #4facfe 50%, #9d4edd 100%); color: #030712; transform: translateY(-6px); border-color: transparent; }
     .deck-card span { font-size: 0.6rem; font-weight: 600; margin-top: 2px; opacity: 0.85; }
 
     /* Rodapé */
-    .system-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-top: 10px;
-      margin-top: 4px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 0.72rem;
-      color: var(--text-muted);
-    }
-
-    .system-footer strong { color: var(--cyan); font-weight: 600; }
+    .system-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; margin-top: 4px; border-top: 1px solid rgba(255, 255, 255, 0.08); font-size: 0.72rem; color: var(--text-muted); }
+    .system-footer strong { color: var(--cyan); }
 
     /* Modais */
-    .modal-overlay { 
-      position: fixed; 
-      top: 0; left: 0; width: 100vw; height: 100vh; 
-      background: rgba(3, 7, 18, 0.85); 
-      backdrop-filter: blur(10px);
-      display: none; 
-      align-items: center; 
-      justify-content: center; 
-      z-index: 999; 
-    }
-
+    .modal-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(3, 7, 18, 0.85); display: none; align-items: center; justify-content: center; z-index: 999; }
     .modal-overlay.active { display: flex !important; }
-
-    .modal-box { 
-      background: rgba(18, 24, 43, 0.98); 
-      border: 1px solid var(--border-active); 
-      border-radius: 16px; 
-      width: 480px; 
-      max-width: 90%; 
-      padding: 22px; 
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7); 
-    }
-
-    .modal-box.modal-large {
-      width: 85vw;
-      height: 85vh;
-      max-width: 1200px;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .modal-box h3 { 
-      margin-bottom: 12px; 
-      background: linear-gradient(90deg, #00f2fe, #ff007f);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      display: flex; 
-      justify-content: space-between; 
-      align-items: center; 
-      font-size: 1.15rem;
-      font-weight: 800;
-    }
-
+    .modal-box { background: #12182b; border: 1px solid var(--border-active); border-radius: 16px; width: 480px; max-width: 90%; padding: 22px; }
+    .modal-box.modal-large { width: 85vw; height: 85vh; max-width: 1200px; display: flex; flex-direction: column; }
+    .modal-box h3 { margin-bottom: 12px; color: var(--cyan); display: flex; justify-content: space-between; align-items: center; font-size: 1.15rem; }
     .form-group { margin-bottom: 12px; }
     .form-group label { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 4px; }
     .form-group input, .form-group select { width: 100%; }
     .checkbox-group { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
-    .checkbox-group label { font-size: 0.82rem; color: var(--text); cursor: pointer; }
     .modal-footer { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
   </style>
 </head>
@@ -725,12 +546,10 @@
         <span>⚙️ Parâmetros do Jogo</span>
         <button class="btn btn-secondary" onclick="closeConfigModal()" style="padding: 2px 8px;">✕</button>
       </h3>
-      
       <div class="form-group">
         <label>Nome da Sprint / Sala:</label>
         <input type="text" id="cfgGameName" value="Sprint 14 — Portal Operações">
       </div>
-
       <div class="form-group">
         <label>Baralho de Cartas:</label>
         <select id="cfgCardSet">
@@ -740,22 +559,18 @@
           <option value="t_shirt">T-Shirt (XXS, XS, S, M, L, XL, XXL, ?)</option>
         </select>
       </div>
-
       <div class="form-group">
         <label>Fator de Conversão Dev (1 Ponto = X Horas):</label>
         <input type="number" id="cfgHourMultiplier" value="2" min="0.5" step="0.5">
       </div>
-
       <div class="checkbox-group">
         <input type="checkbox" id="cfgAllowChange" checked>
         <label for="cfgAllowChange">Permitir reajuste de voto após revelação</label>
       </div>
-
       <div class="checkbox-group">
         <input type="checkbox" id="cfgCalcScore" checked>
         <label for="cfgCalcScore">Cálculo automático de moda e horas</label>
       </div>
-
       <div class="modal-footer">
         <button class="btn btn-secondary" onclick="closeConfigModal()">Cancelar</button>
         <button class="btn" onclick="saveConfig()">Salvar Parâmetros</button>
@@ -772,17 +587,17 @@
 
     <!-- Ações Facilitador (GP) -->
     <div class="story-input-container" id="storyInputSection" style="display: none;">
-      <textarea id="storyInput" placeholder="Cadastre demandas (uma por linha)&#10;Ex: DMND0001467 - STRY0039295 Exame Teórico"></textarea>
+      <textarea id="storyInput" placeholder="Digite ou cole aqui as demandas (uma por linha)..."></textarea>
       <div style="display: flex; gap: 8px; margin-top: 8px;">
-        <button class="btn" style="flex: 1;" onclick="addStories()">Carregar</button>
-        <button class="btn btn-danger" onclick="clearBacklog()" title="Limpar Sprint">Limpar</button>
+        <button type="button" class="btn" style="flex: 1;" onclick="addStories()">Carregar</button>
+        <button type="button" class="btn btn-danger" onclick="clearBacklog()" title="Limpar Sprint">Limpar</button>
       </div>
     </div>
 
     <ul class="story-list" id="storyList"></ul>
 
     <div class="sidebar-footer">
-      <button class="btn btn-secondary" onclick="exportSprintReport()" style="width: 100%;">📊 Exportar Relatório Excel</button>
+      <button type="button" class="btn btn-secondary" onclick="exportSprintReport()" style="width: 100%;">📊 Exportar Relatório Excel</button>
       <span style="text-align: center;">Idealizado pelo GP <strong>Abner Maciel</strong></span>
     </div>
   </aside>
@@ -799,7 +614,10 @@
                onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/2/23/Prodesp_logo.png';">
         </div>
         <div class="room-info">
-          <h1 id="headerGameName">Sprint 14 — Portal Operações</h1>
+          <div class="room-title-row">
+            <h1 id="headerGameName">Sprint 14 — Portal Operações</h1>
+            <button type="button" class="btn-edit-title" id="btnQuickRename" style="display: none;" onclick="quickRenameSprint()" title="Alterar nome da Sprint">✏️ Editar Nome</button>
+          </div>
           <p style="font-size: 0.76rem; color: var(--text-muted); margin-top: 2px;">
             Métrica: <strong style="color: var(--cyan);">1 Ponto Dev = <span id="lblMultiplier">2</span>h</strong>
           </p>
@@ -820,7 +638,6 @@
 
     <!-- Barra de Notificação e Timer -->
     <div class="top-action-bar">
-      <!-- Cronômetro Timebox -->
       <div class="timer-container">
         <span style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase;">⏱️ Timebox:</span>
         <span class="timer-display" id="timerDisplay">00:00</span>
@@ -831,7 +648,6 @@
         </div>
       </div>
 
-      <!-- Alerta Piscante Todos Votaram -->
       <div class="ready-banner" id="readyNotificationBanner">
         <span>🔔</span>
         <span><strong>Todos os Devs já votaram!</strong> As cartas já podem ser reveladas.</span>
@@ -859,7 +675,7 @@
           <input type="number" id="inputQaTestHours" placeholder="Horas" min="0" step="0.5" style="width: 100%;">
         </div>
         <div>
-          <button class="btn btn-success" onclick="saveRequirementsAndQA()">Salvar Demanda</button>
+          <button type="button" class="btn btn-success" onclick="saveRequirementsAndQA()">Salvar Demanda</button>
         </div>
       </div>
     </div>
@@ -877,8 +693,8 @@
 
       <!-- Ações do Facilitador GP -->
       <div class="table-actions" id="adminTableActions" style="display: none;">
-        <button class="btn" onclick="toggleReveal()" id="btnReveal">Revelar Cartas</button>
-        <button class="btn btn-secondary" onclick="resetRound()">Reiniciar Rodada</button>
+        <button type="button" class="btn" onclick="toggleReveal()" id="btnReveal">Revelar Cartas</button>
+        <button type="button" class="btn btn-secondary" onclick="resetRound()">Reiniciar Rodada</button>
       </div>
     </div>
 
@@ -905,8 +721,8 @@
         </div>
       </div>
       <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 10px;">
-        <button class="btn btn-secondary" onclick="allowDevsToAdjust()">🔄 Reabrir para Ajustes</button>
-        <button class="btn btn-success" id="btnAssignScore" onclick="assignScoreToCurrentStory()">💾 Concluir Estimativa Dev</button>
+        <button type="button" class="btn btn-secondary" onclick="allowDevsToAdjust()">🔄 Reabrir para Ajustes</button>
+        <button type="button" class="btn btn-success" id="btnAssignScore" onclick="assignScoreToCurrentStory()">💾 Concluir Estimativa Dev</button>
       </div>
     </div>
 
@@ -982,17 +798,15 @@
       activeStoryKey: null,
       stories: {},
       revealed: false,
-      players: {},
-      timerSeconds: 0,
-      timerRunning: false
+      players: {}
     };
 
     let myId = localStorage.getItem('poker_uid') || 'dev_' + Math.floor(Math.random() * 10000);
     localStorage.setItem('poker_uid', myId);
 
     let myName = localStorage.getItem('poker_name') || 'Membro ' + myId.slice(-2);
-    let myRole = 'dev';
-    let previousRole = 'dev';
+    let myRole = localStorage.getItem('poker_role') || 'dev';
+    let previousRole = myRole;
     let pendingAuthRole = null;
     let myVote = null;
     let currentCalculatedConsensus = null;
@@ -1001,7 +815,7 @@
     document.getElementById('userName').value = myName;
     document.getElementById('userRole').value = myRole;
 
-    // Presença em Tempo Real: onDisconnect elimina usuários ao fechar a janela
+    // Presença em Tempo Real
     const amOnline = db.ref('.info/connected');
     const myPlayerRef = roomRef.child('players/' + myId);
 
@@ -1015,7 +829,7 @@
     roomRef.child('config').on('value', (snapshot) => {
       const cfg = snapshot.val();
       if (cfg) {
-        config = cfg;
+        config = { ...config, ...cfg };
         applyConfig();
       }
     });
@@ -1032,7 +846,7 @@
     roomRef.on('value', (snapshot) => {
       const data = snapshot.val();
       if (data) {
-        if (data.config) config = data.config;
+        if (data.config) config = { ...config, ...data.config };
         gameState.stories = data.stories || {};
         gameState.activeStory = data.activeStory || 'Aguardando seleção...';
         gameState.activeStoryKey = data.activeStoryKey || null;
@@ -1071,6 +885,7 @@
       } else {
         myRole = selectedRole;
         previousRole = myRole;
+        localStorage.setItem('poker_role', myRole);
         if (myRole !== 'dev') myVote = null;
         applyRolePermissions();
         syncMyPlayer();
@@ -1095,6 +910,7 @@
         document.getElementById('passwordModal').classList.remove('active');
         myRole = pendingAuthRole;
         previousRole = myRole;
+        localStorage.setItem('poker_role', myRole);
         myVote = null;
         applyRolePermissions();
         syncMyPlayer();
@@ -1113,6 +929,7 @@
       const isAnalyst = (myRole === 'analyst');
       
       document.getElementById('btnOpenConfig').style.display = isGP ? 'inline-block' : 'none';
+      document.getElementById('btnQuickRename').style.display = isGP ? 'inline-block' : 'none';
       document.getElementById('adminTableActions').style.display = isGP ? 'flex' : 'none';
       document.getElementById('storyInputSection').style.display = isGP ? 'block' : 'none';
       document.getElementById('gpTimerControls').style.display = isGP ? 'inline-flex' : 'none';
@@ -1121,15 +938,20 @@
       renderDeck();
     }
 
-    function toggleSidebar() {
-      const sb = document.getElementById('mainSidebar');
-      sb.classList.toggle('collapsed');
-      document.getElementById('btnExpandSidebar').style.display = sb.classList.contains('collapsed') ? 'inline-flex' : 'none';
+    function quickRenameSprint() {
+      if (myRole !== 'facilitator') return;
+      const currentName = config.gameName && config.gameName.trim() !== '' ? config.gameName : 'Sprint 14 — Portal Operações';
+      const newName = prompt('Digite o novo nome da Sprint:', currentName);
+      if (newName && newName.trim() !== '') {
+        config.gameName = newName.trim();
+        document.getElementById('headerGameName').innerText = config.gameName;
+        roomRef.child('config/gameName').set(config.gameName);
+      }
     }
 
     function openConfigModal() {
       if (myRole !== 'facilitator') return;
-      document.getElementById('cfgGameName').value = config.gameName;
+      document.getElementById('cfgGameName').value = (config.gameName && config.gameName.trim() !== '') ? config.gameName : 'Sprint 14 — Portal Operações';
       document.getElementById('cfgCardSet').value = config.cardSet;
       document.getElementById('cfgHourMultiplier').value = config.hourMultiplier;
       document.getElementById('cfgAllowChange').checked = config.allowChange;
@@ -1144,20 +966,29 @@
     function saveConfig() {
       if (myRole !== 'facilitator') return;
 
-      config.gameName = document.getElementById('cfgGameName').value;
+      const typedName = document.getElementById('cfgGameName').value.trim();
+      config.gameName = typedName !== '' ? typedName : 'Sprint 14 — Portal Operações';
       config.cardSet = document.getElementById('cfgCardSet').value;
       config.hourMultiplier = parseFloat(document.getElementById('cfgHourMultiplier').value) || 2;
       config.allowChange = document.getElementById('cfgAllowChange').checked;
       config.calcScore = document.getElementById('cfgCalcScore').checked;
 
       roomRef.child('config').set(config);
+      applyConfig();
       closeConfigModal();
     }
 
     function applyConfig() {
-      document.getElementById('headerGameName').innerText = config.gameName;
+      const displayTitle = (config.gameName && config.gameName.trim() !== '') ? config.gameName : 'Sprint 14 — Portal Operações';
+      document.getElementById('headerGameName').innerText = displayTitle;
       document.getElementById('lblMultiplier').innerText = config.hourMultiplier;
       renderDeck();
+    }
+
+    function toggleSidebar() {
+      const sb = document.getElementById('mainSidebar');
+      sb.classList.toggle('collapsed');
+      document.getElementById('btnExpandSidebar').style.display = sb.classList.contains('collapsed') ? 'inline-flex' : 'none';
     }
 
     function parseCard(val) {
@@ -1217,7 +1048,6 @@
       });
     }
 
-    /* Gestão do Timer Timebox */
     function startTimer(seconds) {
       if (myRole !== 'facilitator') return;
       roomRef.child('timer').set({ seconds: seconds, running: true });
@@ -1248,7 +1078,6 @@
       disp.classList.toggle('urgent', seconds > 0 && seconds <= 15);
     }
 
-    /* Modal do Visualizador de PDF Embutido */
     function openPdfDocument(storyKey) {
       const story = gameState.stories[storyKey];
       if (!story || !story.pdfData) {
@@ -1372,14 +1201,13 @@
       const debatePanel = document.getElementById('debatePanel');
       const activeStory = gameState.activeStoryKey ? gameState.stories[gameState.activeStoryKey] : null;
 
-      // Renderização de Critérios e PDF na Mesa
       const pdfContainer = document.getElementById('activeStoryPdfContainer');
       const acceptanceElem = document.getElementById('activeStoryAcceptance');
 
       if (activeStory) {
         acceptanceElem.innerText = activeStory.acceptanceCriteria ? `Regras: ${activeStory.acceptanceCriteria}` : '';
         if (activeStory.pdfData) {
-          pdfContainer.innerHTML = `<button class="btn btn-secondary" onclick="openPdfDocument('${gameState.activeStoryKey}')" style="font-size: 0.76rem; padding: 4px 10px;">📄 Visualizar PDF (${activeStory.pdfFileName || 'doc.pdf'})</button>`;
+          pdfContainer.innerHTML = `<button type="button" class="btn btn-secondary" onclick="openPdfDocument('${gameState.activeStoryKey}')" style="font-size: 0.76rem; padding: 4px 10px;">📄 Visualizar PDF (${activeStory.pdfFileName || 'doc.pdf'})</button>`;
         } else {
           pdfContainer.innerHTML = `<span style="font-size: 0.72rem; color: var(--amber);">⚠️ Demanda aguardando PDF de requisitos</span>`;
         }
@@ -1388,7 +1216,6 @@
         pdfContainer.innerHTML = '';
       }
 
-      // Painel de Resultados & Análise GP
       if (gameState.revealed && numericVotes.length > 0 && config.calcScore) {
         const sum = numericVotes.reduce((a, b) => a + b, 0);
         const avg = (sum / numericVotes.length).toFixed(1);
@@ -1419,8 +1246,7 @@
 
         if (minVal === maxVal) {
           document.getElementById('debateScriptText').innerHTML = `🎉 <strong>Unanimidade total!</strong> Todo o time pontuou em <strong>${minVal} pontos</strong>.`;
-          // Dispara celebração visual
-          confetti({ particleCount: 80, spread: 70, origin: { y: 0.6 } });
+          if (typeof confetti === 'function') confetti({ particleCount: 80, spread: 70, origin: { y: 0.6 } });
         } else {
           document.getElementById('debateScriptText').innerHTML = `Alinhe com <strong>${minDevs}</strong> (${minVal} pts) e <strong>${maxDevs}</strong> (${maxVal} pts). Desejam ajustar?`;
         }
@@ -1482,29 +1308,43 @@
         totalHours: totalHours
       });
 
-      alert(`Demanda pontuada com sucesso: ${points} pts (${devHours}h Dev + ${qaHours}h QA = ${totalHours}h Total)!`);
+      alert(`Demanda pontuada: ${points} pts (${devHours}h Dev + ${qaHours}h QA = ${totalHours}h Total)!`);
     }
 
     function addStories() {
-      if (myRole !== 'facilitator') return;
-      const text = document.getElementById('storyInput').value.trim();
-      if (!text) return;
-      text.split('\n').forEach(line => {
-        const item = line.trim();
-        if (item) {
-          roomRef.child('stories').push({ 
-            title: item, 
-            points: null, 
-            hours: null,
-            pdfData: null,
-            pdfFileName: null,
-            acceptanceCriteria: null,
-            qaHours: null,
-            totalHours: null
-          });
-        }
+      if (myRole !== 'facilitator') {
+        alert('Você precisa estar no perfil Facilitador / GP para cadastrar.');
+        return;
+      }
+      const inputEl = document.getElementById('storyInput');
+      const text = inputEl.value.trim();
+      if (!text) {
+        alert('Digite ou cole o nome da demanda antes de clicar em Carregar.');
+        return;
+      }
+
+      const lines = text.split('\n').map(l => l.trim()).filter(l => l !== '');
+      lines.forEach(item => {
+        const newRef = roomRef.child('stories').push();
+        const storyObj = { 
+          title: item, 
+          points: null, 
+          hours: null,
+          pdfData: null,
+          pdfFileName: null,
+          acceptanceCriteria: null,
+          qaHours: null,
+          totalHours: null
+        };
+        
+        gameState.stories[newRef.key] = storyObj;
+        newRef.set(storyObj).catch(err => {
+          alert('Erro ao gravar no banco de dados: ' + err.message);
+        });
       });
-      document.getElementById('storyInput').value = '';
+
+      inputEl.value = '';
+      renderStories();
     }
 
     function clearBacklog() {
@@ -1513,11 +1353,12 @@
         roomRef.child('stories').remove();
         roomRef.child('activeStory').set('Aguardando seleção...');
         roomRef.child('activeStoryKey').set(null);
+        gameState.stories = {};
+        renderStories();
         resetRound();
       }
     }
 
-    /* Exportador Executivo para CSV / Excel */
     function exportSprintReport() {
       const stories = Object.values(gameState.stories);
       if (stories.length === 0) {
@@ -1528,14 +1369,14 @@
       let csv = 'Demanda;Criterios de Aceite;Pontos Dev;Horas Dev;Horas QA;Total Horas Demanda;Status\n';
       stories.forEach(s => {
         const status = s.totalHours ? 'Estimada' : (s.pdfData ? 'Pronta para Voto' : 'Aguardando Requisitos');
-        csv += `"${s.title.replace(/"/g, '""')}";"${(s.acceptanceCriteria || '').replace(/"/g, '""')}";"${s.points || '-'}";"${s.hours || '-'}";"${s.qaHours || '-'}";"${s.totalHours || '-'}";"${status}"\n`;
+        csv += `"${(s.title || '').replace(/"/g, '""')}";"${(s.acceptanceCriteria || '').replace(/"/g, '""')}";"${s.points || '-'}";"${s.hours || '-'}";"${s.qaHours || '-'}";"${s.totalHours || '-'}";"${status}"\n`;
       });
 
       const blob = new Blob(["\ufeff" + csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `Relatorio_Sprint_${config.gameName.replace(/[^a-zA-Z0-9]/g, '_')}.csv`;
+      a.download = `Relatorio_Sprint_${(config.gameName || 'Sprint14').replace(/[^a-zA-Z0-9]/g, '_')}.csv`;
       a.click();
       URL.revokeObjectURL(url);
     }
@@ -1545,6 +1386,7 @@
       ul.innerHTML = '';
       
       Object.entries(gameState.stories).forEach(([key, story]) => {
+        if (!story || !story.title) return;
         const li = document.createElement('li');
         li.className = `story-item ${gameState.activeStoryKey === key ? 'active' : ''}`;
         
@@ -1559,7 +1401,7 @@
 
         let pdfButton = '';
         if (story.pdfData) {
-          pdfButton = `<button class="badge-pdf-button" onclick="event.stopPropagation(); openPdfDocument('${key}');">📄 ${story.pdfFileName || 'PDF Anexo'}</button>`;
+          pdfButton = `<button type="button" class="badge-pdf-button" onclick="event.stopPropagation(); openPdfDocument('${key}');">📄 ${story.pdfFileName || 'PDF Anexo'}</button>`;
         }
 
         li.innerHTML = `
