@@ -554,9 +554,50 @@
     .metric-item span { display: block; font-size: 0.66rem; color: var(--text-muted); text-transform: uppercase; margin-bottom: 2px; font-weight: 600; }
     .metric-item strong { font-size: 1.2rem; font-weight: 800; }
 
-    /* Deck */
+    /* Deck e Voto Manual */
     .deck-container { margin-top: auto; }
-    .deck-container h4 { font-size: 0.78rem; color: var(--cyan); margin-bottom: 6px; text-transform: uppercase; font-weight: 700; }
+    .deck-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .deck-container h4 { font-size: 0.78rem; color: var(--cyan); text-transform: uppercase; font-weight: 700; }
+    
+    .custom-vote-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border-subtle);
+      padding: 4px 10px;
+      border-radius: 10px;
+    }
+    .custom-vote-box.active-custom {
+      border-color: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan-glow);
+    }
+    .custom-vote-box label {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .custom-vote-box input {
+      width: 72px;
+      padding: 4px 8px;
+      font-size: 0.82rem;
+      text-align: center;
+      font-weight: 700;
+    }
+    .custom-vote-hours-hint {
+      font-size: 0.72rem;
+      color: var(--cyan);
+      font-weight: 700;
+      min-width: 48px;
+    }
+
     .cards-row { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 8px 2px; }
     
     .deck-card { 
@@ -847,9 +888,17 @@
       </div>
     </div>
 
-    <!-- Baralho -->
+    <!-- Baralho + Campo de Pontos Manuais -->
     <div class="deck-container" id="deckSection">
-      <h4>Selecione a sua estimativa (<span id="deckOwnerLabel">Dev</span>):</h4>
+      <div class="deck-header-row">
+        <h4>Selecione a sua estimativa (<span id="deckOwnerLabel">Dev</span>):</h4>
+        <div class="custom-vote-box" id="customVoteBox">
+          <label for="inputCustomPoints">Outro valor (pts):</label>
+          <input type="number" id="inputCustomPoints" placeholder="Ex: 6" min="0" max="500" step="0.5" oninput="updateCustomVotePreview()" onkeydown="if(event.key==='Enter') submitCustomVote()">
+          <span class="custom-vote-hours-hint" id="customVoteHoursHint">0h Dev</span>
+          <button type="button" class="btn" onclick="submitCustomVote()" style="padding: 4px 10px; font-size: 0.74rem;">Votar</button>
+        </div>
+      </div>
       <div class="cards-row" id="cardsDeck"></div>
     </div>
 
@@ -993,7 +1042,6 @@
         const gain = audioCtx.createGain();
 
         if (expired) {
-          // Alarme final duplo agudo quando o tempo zera
           osc.type = 'sawtooth';
           osc.frequency.setValueAtTime(880, now);
           osc.frequency.setValueAtTime(660, now + 0.18);
@@ -1009,10 +1057,9 @@
           return;
         }
 
-        // Progresso de 90s até 1s: volume e frequência crescem continuamente
         const progress = Math.min(1, Math.max(0, (90 - secondsLeft) / 90));
-        const freq = 440 + (progress * 480); // sobe de 440Hz (Lá) até 920Hz
-        const volume = 0.04 + (progress * 0.26); // sobe de 4% até 30% de volume
+        const freq = 440 + (progress * 480);
+        const volume = 0.04 + (progress * 0.26);
         const duration = secondsLeft <= 30 ? 0.16 : 0.11;
 
         osc.type = secondsLeft <= 30 ? 'triangle' : 'sine';
@@ -1025,9 +1072,7 @@
         gain.connect(audioCtx.destination);
         osc.start(now);
         osc.stop(now + duration);
-      } catch (e) {
-        // Ignora bloqueio de autoplay se usuário ainda não interagiu com a página
-      }
+      } catch (e) {}
     }
 
     // Presença em Tempo Real
@@ -1201,6 +1246,7 @@
       const displayTitle = (config.gameName && config.gameName.trim() !== '') ? config.gameName : 'Sprint 14 — Portal Operações';
       document.getElementById('headerGameName').innerText = displayTitle;
       document.getElementById('lblMultiplier').innerText = config.hourMultiplier;
+      updateCustomVotePreview();
       renderDeck();
     }
 
@@ -1237,7 +1283,50 @@
       if (gameState.revealed && !config.allowChange) return;
 
       myVote = (myVote === val) ? null : val;
+      document.getElementById('inputCustomPoints').value = '';
+      updateCustomVotePreview();
       syncMyPlayer();
+    }
+
+    // Campo de Voto Manual (valores fora do baralho)
+    function updateCustomVotePreview() {
+      const inputEl = document.getElementById('inputCustomPoints');
+      const hintEl = document.getElementById('customVoteHoursHint');
+      if (!inputEl || !hintEl) return;
+
+      const val = parseFloat(inputEl.value);
+      if (!isNaN(val) && val >= 0) {
+        hintEl.innerText = `${val * config.hourMultiplier}h Dev`;
+      } else {
+        hintEl.innerText = `0h Dev`;
+      }
+    }
+
+    function submitCustomVote() {
+      if (myRole !== 'dev') return;
+
+      const activeStory = gameState.activeStoryKey ? gameState.stories[gameState.activeStoryKey] : null;
+      if (!activeStory || !activeStory.pdfData) {
+        alert('Esta história ainda está aguardando o upload do PDF de requisitos pelo Analista.');
+        return;
+      }
+
+      if (gameState.revealed && !config.allowChange) {
+        alert('A rodada já foi encerrada para alterações.');
+        return;
+      }
+
+      const rawVal = document.getElementById('inputCustomPoints').value.trim();
+      const numVal = parseFloat(rawVal);
+
+      if (rawVal === '' || isNaN(numVal) || numVal < 0) {
+        alert('Digite um número de pontos válido (ex.: 4, 6, 7, 10).');
+        return;
+      }
+
+      myVote = String(numVal);
+      syncMyPlayer();
+      renderDeck();
     }
 
     function renderDeck() {
@@ -1250,6 +1339,19 @@
       document.getElementById('deckSection').style.display = 'block';
 
       const activeDeck = DECKS[config.cardSet] || DECKS.modified_fibonacci;
+      const customBox = document.getElementById('customVoteBox');
+      const isCustomVoteActive = myVote !== null && !activeDeck.includes(String(myVote));
+
+      if (customBox) {
+        customBox.classList.toggle('active-custom', isCustomVoteActive);
+        if (isCustomVoteActive) {
+          document.getElementById('inputCustomPoints').value = myVote;
+          updateCustomVotePreview();
+        } else if (myVote === null) {
+          document.getElementById('inputCustomPoints').value = '';
+          updateCustomVotePreview();
+        }
+      }
 
       activeDeck.forEach(cardVal => {
         const div = document.createElement('div');
@@ -1315,13 +1417,11 @@
       const secs = seconds % 60;
       disp.innerText = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
 
-      // Reset classes visuais
       container.classList.remove('alarm-amber', 'alarm-red');
       disp.classList.remove('amber', 'urgent');
       banner.classList.remove('warning-amber', 'warning-red', 'expired-critical');
       table.classList.remove('table-alarm-amber', 'table-alarm-red');
 
-      // 1. Tempo Esgotado
       if (expired && seconds === 0) {
         container.classList.add('alarm-red');
         disp.classList.add('urgent');
@@ -1338,7 +1438,6 @@
         return;
       }
 
-      // 2. Faltando 30 segundos ou menos -> Alarme Vermelho Intenso + Som Crescente Acelerado
       if (running && seconds > 0 && seconds <= 30) {
         container.classList.add('alarm-red');
         disp.classList.add('urgent');
@@ -1355,7 +1454,6 @@
         return;
       }
 
-      // 3. Faltando 1m30s (90 segundos) até 31 segundos -> Alarme Amarelo Luminoso + Som Suave Crescente
       if (running && seconds > 30 && seconds <= 90) {
         container.classList.add('alarm-amber');
         disp.classList.add('amber');
@@ -1365,7 +1463,6 @@
         bannerIcon.innerText = '⚠️';
         bannerText.innerHTML = `ATENÇÃO: Falta menos de 1 minuto e meio (${disp.innerText}) para encerrar o timebox da atividade.`;
 
-        // Bipe a cada 5 segundos entre 90s e 31s para ir crescendo de forma limpa
         if (lastBeepSecond !== seconds && (seconds % 5 === 0 || seconds <= 40)) {
           lastBeepSecond = seconds;
           playProgressiveBeep(seconds, false);
@@ -1518,9 +1615,9 @@
         const counts = {};
         numericVotes.forEach(v => counts[v] = (counts[v] || 0) + 1);
         const consensus = Object.keys(counts).reduce((a, b) => counts[a] > counts[b] ? a : b);
-        currentCalculatedConsensus = consensus;
+        currentCalculatedConsensus = parseFloat(consensus);
 
-        const devHours = consensus * config.hourMultiplier;
+        const devHours = currentCalculatedConsensus * config.hourMultiplier;
         const qaHours = (activeStory && activeStory.qaHours) ? activeStory.qaHours : 0;
         const totalDemanda = devHours + qaHours;
 
@@ -1589,7 +1686,7 @@
         alert('Selecione primeiro uma história.');
         return;
       }
-      if (!currentCalculatedConsensus) {
+      if (currentCalculatedConsensus === null) {
         alert('Aguarde os votos serem revelados para salvar.');
         return;
       }
