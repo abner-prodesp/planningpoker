@@ -296,6 +296,19 @@
 
     .user-profile { display: flex; align-items: center; gap: 10px; }
 
+    .active-user-badge {
+      background: rgba(0, 242, 254, 0.12);
+      border: 1px solid rgba(0, 242, 254, 0.35);
+      color: var(--cyan);
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
     select, input[type="text"], input[type="number"], input[type="password"] { 
       background: #0f172a; 
       border: 1px solid var(--border-subtle); 
@@ -523,12 +536,12 @@
     </div>
   </div>
 
-  <!-- Modal Senha GP ou Analista -->
+  <!-- Modal Senha de Perfil -->
   <div class="modal-overlay" id="passwordModal">
-    <div class="modal-box" style="width: 360px;">
+    <div class="modal-box" style="width: 370px;">
       <h3><span id="pwdModalTitle">🔒 Acesso Restrito</span></h3>
       <div class="form-group" style="margin-top: 14px;">
-        <label id="pwdModalPrompt">Digite a senha de acesso:</label>
+        <label id="pwdModalPrompt">Digite a sua senha individual:</label>
         <input type="password" id="inputRolePassword" placeholder="Senha" onkeydown="if(event.key==='Enter') submitRolePassword()">
         <span id="passwordError" style="display: none; color: var(--danger); font-size: 0.76rem; margin-top: 6px;">Senha incorreta. Tente novamente.</span>
       </div>
@@ -626,12 +639,15 @@
 
       <div class="user-profile">
         <button class="btn btn-secondary" id="btnOpenConfig" style="display: none;" onclick="openConfigModal()">⚙️ Configurações</button>
-        <input type="text" id="userName" placeholder="Seu nome" onchange="updateName()">
-        <select id="userRole" onchange="onRoleChange()">
-          <option value="dev">Dev (Vota)</option>
-          <option value="facilitator">Facilitador / GP</option>
+        <div class="active-user-badge" id="activeUserBadge">👤 Observador</div>
+        <select id="userProfileSelect" onchange="onProfileSelectChange()">
+          <option value="observer">Observador (PO / Convidado)</option>
+          <option value="dev_gabriel">Dev — Gabriel Ramos</option>
+          <option value="dev_guilherme">Dev — Guilherme Eubank</option>
+          <option value="dev_paulo">Dev — Paulo Bernardino</option>
+          <option value="dev_alan">Dev — Alan Raposo</option>
           <option value="analyst">Analista de Requisitos / QA</option>
-          <option value="observer">Observador</option>
+          <option value="facilitator">Facilitador / GP (Abner)</option>
         </select>
       </div>
     </header>
@@ -748,7 +764,7 @@
 
     <!-- Baralho -->
     <div class="deck-container" id="deckSection">
-      <h4>Selecione a sua estimativa:</h4>
+      <h4>Selecione a sua estimativa (<span id="deckOwnerLabel">Dev</span>):</h4>
       <div class="cards-row" id="cardsDeck"></div>
     </div>
 
@@ -760,8 +776,51 @@
   </main>
 
   <script>
-    const GP_PASSWORD = "A4dmti7894@";
-    const ANALYST_PASSWORD = "Reqqa2026@";
+    // Catálogo de Perfis Nominais e Senhas
+    const PROFILES = {
+      observer: {
+        role: 'observer',
+        name: 'Observador',
+        password: null,
+        fixedUid: null
+      },
+      dev_gabriel: {
+        role: 'dev',
+        name: 'Gabriel Ramos',
+        password: 'GAb17894',
+        fixedUid: 'dev_gabriel_ramos'
+      },
+      dev_guilherme: {
+        role: 'dev',
+        name: 'Guilherme Eubank',
+        password: 'GUi27894',
+        fixedUid: 'dev_guilherme_eubank'
+      },
+      dev_paulo: {
+        role: 'dev',
+        name: 'Paulo Bernardino',
+        password: 'PAu37894',
+        fixedUid: 'dev_paulo_bernardino'
+      },
+      dev_alan: {
+        role: 'dev',
+        name: 'Alan Raposo',
+        password: 'ALa47894',
+        fixedUid: 'dev_alan_raposo'
+      },
+      analyst: {
+        role: 'analyst',
+        name: 'Analista Requisitos / QA',
+        password: 'Reqqa2026@',
+        fixedUid: 'analyst_qa_prodesp'
+      },
+      facilitator: {
+        role: 'facilitator',
+        name: 'Abner Maciel (GP)',
+        password: 'A4dmti7894@',
+        fixedUid: 'gp_abner_maciel'
+      }
+    };
 
     const firebaseConfig = {
       apiKey: "AIzaSyAsBY2yYno5HMaFkmiDAZfKCTtLjZYikPA",
@@ -801,23 +860,31 @@
       players: {}
     };
 
-    let myId = localStorage.getItem('poker_uid') || 'dev_' + Math.floor(Math.random() * 10000);
-    localStorage.setItem('poker_uid', myId);
+    // Restaura perfil salvo ou inicia como Observador por segurança
+    let currentProfileKey = localStorage.getItem('poker_profile_key');
+    if (!currentProfileKey || !PROFILES[currentProfileKey]) {
+      currentProfileKey = 'observer';
+    }
 
-    let myName = localStorage.getItem('poker_name') || 'Membro ' + myId.slice(-2);
-    let myRole = localStorage.getItem('poker_role') || 'dev';
-    let previousRole = myRole;
-    let pendingAuthRole = null;
+    let previousProfileKey = currentProfileKey;
+    let pendingProfileKey = null;
+
+    let myRole = PROFILES[currentProfileKey].role;
+    let myName = PROFILES[currentProfileKey].name;
+    let myId = PROFILES[currentProfileKey].fixedUid || (localStorage.getItem('poker_obs_uid') || 'obs_' + Math.floor(Math.random() * 10000));
+    if (!PROFILES[currentProfileKey].fixedUid) {
+      localStorage.setItem('poker_obs_uid', myId);
+    }
+
     let myVote = null;
     let currentCalculatedConsensus = null;
     let timerInterval = null;
 
-    document.getElementById('userName').value = myName;
-    document.getElementById('userRole').value = myRole;
+    document.getElementById('userProfileSelect').value = currentProfileKey;
 
     // Presença em Tempo Real
     const amOnline = db.ref('.info/connected');
-    const myPlayerRef = roomRef.child('players/' + myId);
+    let myPlayerRef = roomRef.child('players/' + myId);
 
     amOnline.on('value', (snapshot) => {
       if (snapshot.val() === true) {
@@ -864,31 +931,18 @@
       }
     });
 
-    function updateName() {
-      myName = document.getElementById('userName').value || 'Anônimo';
-      localStorage.setItem('poker_name', myName);
-      syncMyPlayer();
-    }
+    function onProfileSelectChange() {
+      const selectedKey = document.getElementById('userProfileSelect').value;
+      const profile = PROFILES[selectedKey];
+      if (!profile) return;
 
-    function onRoleChange() {
-      const selectedRole = document.getElementById('userRole').value;
-      if (selectedRole === 'facilitator') {
-        pendingAuthRole = 'facilitator';
-        document.getElementById('pwdModalTitle').innerText = '🔒 Acesso do Gerente de Projetos';
-        document.getElementById('pwdModalPrompt').innerText = 'Digite a senha do GP:';
-        openAuthModal();
-      } else if (selectedRole === 'analyst') {
-        pendingAuthRole = 'analyst';
-        document.getElementById('pwdModalTitle').innerText = '📋 Acesso Requisitos / QA';
-        document.getElementById('pwdModalPrompt').innerText = 'Digite a senha de Requisitos/QA:';
+      if (profile.password) {
+        pendingProfileKey = selectedKey;
+        document.getElementById('pwdModalTitle').innerText = `🔒 Acesso: ${profile.name}`;
+        document.getElementById('pwdModalPrompt').innerText = `Digite a senha de ${profile.name}:`;
         openAuthModal();
       } else {
-        myRole = selectedRole;
-        previousRole = myRole;
-        localStorage.setItem('poker_role', myRole);
-        if (myRole !== 'dev') myVote = null;
-        applyRolePermissions();
-        syncMyPlayer();
+        switchActiveProfile(selectedKey);
       }
     }
 
@@ -901,19 +955,11 @@
 
     function submitRolePassword() {
       const pass = document.getElementById('inputRolePassword').value;
-      let authorized = false;
+      const targetProfile = PROFILES[pendingProfileKey];
 
-      if (pendingAuthRole === 'facilitator' && pass === GP_PASSWORD) authorized = true;
-      if (pendingAuthRole === 'analyst' && pass === ANALYST_PASSWORD) authorized = true;
-
-      if (authorized) {
+      if (targetProfile && pass === targetProfile.password) {
         document.getElementById('passwordModal').classList.remove('active');
-        myRole = pendingAuthRole;
-        previousRole = myRole;
-        localStorage.setItem('poker_role', myRole);
-        myVote = null;
-        applyRolePermissions();
-        syncMyPlayer();
+        switchActiveProfile(pendingProfileKey);
       } else {
         document.getElementById('passwordError').style.display = 'block';
       }
@@ -921,13 +967,39 @@
 
     function cancelPassword() {
       document.getElementById('passwordModal').classList.remove('active');
-      document.getElementById('userRole').value = previousRole;
+      document.getElementById('userProfileSelect').value = previousProfileKey;
+    }
+
+    function switchActiveProfile(newKey) {
+      // Remove o registro antigo da mesa antes de trocar de identidade
+      if (myPlayerRef) {
+        myPlayerRef.remove();
+      }
+
+      currentProfileKey = newKey;
+      previousProfileKey = newKey;
+      localStorage.setItem('poker_profile_key', newKey);
+
+      const profile = PROFILES[newKey];
+      myRole = profile.role;
+      myName = profile.name;
+      myId = profile.fixedUid || (localStorage.getItem('poker_obs_uid') || 'obs_' + Math.floor(Math.random() * 10000));
+      myVote = null;
+
+      myPlayerRef = roomRef.child('players/' + myId);
+      myPlayerRef.onDisconnect().remove();
+
+      applyRolePermissions();
+      syncMyPlayer();
     }
 
     function applyRolePermissions() {
       const isGP = (myRole === 'facilitator');
       const isAnalyst = (myRole === 'analyst');
       
+      document.getElementById('activeUserBadge').innerText = `👤 ${myName}`;
+      document.getElementById('deckOwnerLabel').innerText = myName;
+
       document.getElementById('btnOpenConfig').style.display = isGP ? 'inline-block' : 'none';
       document.getElementById('btnQuickRename').style.display = isGP ? 'inline-block' : 'none';
       document.getElementById('adminTableActions').style.display = isGP ? 'flex' : 'none';
