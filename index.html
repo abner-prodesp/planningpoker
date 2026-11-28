@@ -46,7 +46,7 @@
 
     /* Barra Lateral */
     aside { 
-      width: 360px; 
+      width: 375px; 
       background: var(--surface-glass); 
       border-right: 1px solid var(--border-subtle); 
       display: flex; 
@@ -57,7 +57,7 @@
     }
 
     aside.collapsed {
-      margin-left: -360px;
+      margin-left: -375px;
     }
 
     .sidebar-header { 
@@ -145,6 +145,12 @@
       box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
     }
 
+    .btn-bridge {
+      background: linear-gradient(135deg, #9d4edd 0%, #6366f1 100%);
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(157, 78, 221, 0.35);
+    }
+
     .btn-danger {
       background: rgba(244, 63, 94, 0.25);
       color: #fca5a5;
@@ -205,6 +211,7 @@
     .badge-pending { background: rgba(245, 158, 11, 0.2); border: 1px solid var(--amber); color: #fcd34d; }
     .badge-ready { background: rgba(0, 242, 254, 0.2); border: 1px solid var(--cyan); color: #67e8f9; }
     .badge-done { background: rgba(16, 185, 129, 0.2); border: 1px solid var(--emerald); color: #6ee7b7; }
+    .badge-synced { background: rgba(157, 78, 221, 0.25); border: 1px solid var(--purple); color: #e9d5ff; }
 
     .badge-pdf-button {
       font-size: 0.72rem;
@@ -214,6 +221,23 @@
       background: none;
       border: none;
       font-weight: 600;
+    }
+
+    .badge-send-backlog {
+      font-size: 0.68rem;
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: rgba(157, 78, 221, 0.25);
+      border: 1px solid var(--purple);
+      color: #f3e8ff;
+      cursor: pointer;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+
+    .badge-send-backlog:hover {
+      background: var(--purple);
+      color: #ffffff;
     }
 
     .sidebar-footer {
@@ -636,9 +660,213 @@
     .form-group input, .form-group select { width: 100%; }
     .checkbox-group { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
     .modal-footer { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+
+    /* Área de Impressão PDF (Oculta na tela normal, visível apenas ao exportar PDF) */
+    #pdfPrintReport {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 14mm;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        height: auto !important;
+        overflow: visible !important;
+        display: block !important;
+      }
+      aside, main, .modal-overlay {
+        display: none !important;
+      }
+      #pdfPrintReport {
+        display: block !important;
+        width: 100%;
+        color: #0f172a;
+        background: #ffffff;
+      }
+      .pdf-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        border-bottom: 3px solid #0f172a;
+        padding-bottom: 12px;
+        margin-bottom: 18px;
+      }
+      .pdf-header-left h1 {
+        font-size: 18pt;
+        color: #0f172a;
+        margin-bottom: 4px;
+      }
+      .pdf-header-left p {
+        font-size: 9.5pt;
+        color: #475569;
+      }
+      .pdf-header-right {
+        text-align: right;
+        font-size: 9pt;
+        color: #334155;
+      }
+      .pdf-kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+      .pdf-kpi-card {
+        border: 1px solid #cbd5e1;
+        border-top: 3px solid #0284c7;
+        border-radius: 6px;
+        padding: 8px 10px;
+        text-align: center;
+        background: #f8fafc;
+      }
+      .pdf-kpi-card.highlight {
+        border-top-color: #059669;
+        background: #ecfdf5;
+      }
+      .pdf-kpi-card span {
+        display: block;
+        font-size: 7.5pt;
+        text-transform: uppercase;
+        color: #64748b;
+        font-weight: 700;
+        margin-bottom: 3px;
+      }
+      .pdf-kpi-card strong {
+        font-size: 13pt;
+        color: #0f172a;
+      }
+      .pdf-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 9pt;
+        margin-bottom: 24px;
+      }
+      .pdf-table th {
+        background: #0f172a;
+        color: #ffffff;
+        text-align: left;
+        padding: 8px 10px;
+        font-weight: 700;
+        border: 1px solid #0f172a;
+      }
+      .pdf-table td {
+        padding: 8px 10px;
+        border: 1px solid #cbd5e1;
+        vertical-align: top;
+      }
+      .pdf-table tr:nth-child(even) td {
+        background: #f8fafc;
+      }
+      .pdf-table tr.pdf-total-row td {
+        background: #e2e8f0;
+        font-weight: 800;
+        border-top: 2px solid #0f172a;
+      }
+      .text-center { text-align: center !important; }
+      .pdf-signatures {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+        margin-top: 34px;
+        page-break-inside: avoid;
+      }
+      .pdf-sig-box {
+        border-top: 1px solid #475569;
+        padding-top: 6px;
+        text-align: center;
+        font-size: 8.5pt;
+        color: #334155;
+      }
+      .pdf-footer-note {
+        margin-top: 18px;
+        font-size: 8pt;
+        color: #64748b;
+        display: flex;
+        justify-content: space-between;
+        border-top: 1px solid #e2e8f0;
+        padding-top: 8px;
+      }
+    }
   </style>
 </head>
 <body>
+
+  <!-- Estrutura Exclusiva para Geração do Relatório Executivo em PDF -->
+  <div id="pdfPrintReport">
+    <div class="pdf-header">
+      <div class="pdf-header-left">
+        <h1>Relatório de Finalização de Estimativa — Planning Poker</h1>
+        <p><strong>Projeto:</strong> Portal de Operações (Detran-SP / Prodesp) &nbsp;|&nbsp; <strong>Sprint:</strong> <span id="pdfSprintTitle">-</span></p>
+      </div>
+      <div class="pdf-header-right">
+        <div><strong>Data de Emissão:</strong> <span id="pdfEmissionDate">-</span></div>
+        <div><strong>Métrica Aplicada:</strong> 1 Ponto Dev = <span id="pdfMetricValue">2</span>h</div>
+        <div><strong>Facilitador / GP:</strong> Abner Maciel</div>
+      </div>
+    </div>
+
+    <div class="pdf-kpi-grid">
+      <div class="pdf-kpi-card">
+        <span>Total de Demandas</span>
+        <strong id="pdfTotalStories">0</strong>
+      </div>
+      <div class="pdf-kpi-card">
+        <span>Pontos Dev (Total)</span>
+        <strong id="pdfTotalPoints">0 pts</strong>
+      </div>
+      <div class="pdf-kpi-card">
+        <span>Esforço Dev (Total)</span>
+        <strong id="pdfTotalDevHours">0h</strong>
+      </div>
+      <div class="pdf-kpi-card">
+        <span>Esforço QA (Total)</span>
+        <strong id="pdfTotalQaHours">0h</strong>
+      </div>
+      <div class="pdf-kpi-card highlight">
+        <span>Capacidade Total (Dev + QA)</span>
+        <strong id="pdfGrandTotalHours">0h</strong>
+      </div>
+    </div>
+
+    <table class="pdf-table">
+      <thead>
+        <tr>
+          <th style="width: 28%;">Demanda / História</th>
+          <th style="width: 30%;">Critérios de Aceite / Regras</th>
+          <th class="text-center" style="width: 8%;">Pts Dev</th>
+          <th class="text-center" style="width: 8%;">Horas Dev</th>
+          <th class="text-center" style="width: 8%;">Horas QA</th>
+          <th class="text-center" style="width: 9%;">Total (h)</th>
+          <th class="text-center" style="width: 9%;">Status</th>
+        </tr>
+      </thead>
+      <tbody id="pdfTableBody"></tbody>
+    </table>
+
+    <div class="pdf-signatures">
+      <div class="pdf-sig-box">
+        <strong>Abner Maciel</strong><br>
+        Gerente de Projetos / Facilitador
+      </div>
+      <div class="pdf-sig-box">
+        <strong>Susana Maria</strong><br>
+        Líder Técnica — Portal Operações
+      </div>
+      <div class="pdf-sig-box">
+        <strong>Analista de Requisitos / QA</strong><br>
+        Validação de Escopo e Testes
+      </div>
+    </div>
+
+    <div class="pdf-footer-note">
+      <span>Documento gerado oficialmente pela ferramenta Planning Poker — Portal Operações</span>
+      <span>https://abner-prodesp.github.io/planningpoker/</span>
+    </div>
+  </div>
 
   <!-- Modal Visualizador Embutido de PDF -->
   <div class="modal-overlay" id="pdfViewerModal">
@@ -727,7 +955,8 @@
     <ul class="story-list" id="storyList"></ul>
 
     <div class="sidebar-footer">
-      <button type="button" class="btn btn-secondary" onclick="exportSprintReport()" style="width: 100%;">📊 Exportar Relatório Excel</button>
+      <button type="button" class="btn btn-bridge" id="btnBulkBridgeSync" style="display: none; width: 100%;" onclick="sendAllEstimatedToCommandCenter()">📤 Enviar Estimadas p/ Backlog</button>
+      <button type="button" class="btn btn-success" onclick="exportSprintPDF()" style="width: 100%;">📄 Exportar Tabela Final em PDF</button>
       <span style="text-align: center;">Idealizado pelo GP <strong>Abner Maciel</strong></span>
     </div>
   </aside>
@@ -750,6 +979,7 @@
           </div>
           <p style="font-size: 0.76rem; color: var(--text-muted); margin-top: 2px;">
             Métrica: <strong style="color: var(--cyan);">1 Ponto Dev = <span id="lblMultiplier">2</span>h</strong>
+            &nbsp;•&nbsp; Ponte Firebase: <strong id="bridgeStatusText" style="color: var(--emerald);">Conectada</strong>
           </p>
         </div>
       </div>
@@ -970,6 +1200,8 @@
     firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
     const roomRef = db.ref('rooms/sprint14');
+    // Gaveta de integração direta com o Agile Command Center
+    const commandCenterBacklogRef = db.ref('agile_command_center/backlog');
 
     const DECKS = {
       modified_fibonacci: ['0', '½', '1', '2', '3', '5', '8', '13', '20', '40', '100', '?', '☕'],
@@ -1080,9 +1312,17 @@
     let myPlayerRef = roomRef.child('players/' + myId);
 
     amOnline.on('value', (snapshot) => {
+      const statusEl = document.getElementById('bridgeStatusText');
       if (snapshot.val() === true) {
         myPlayerRef.onDisconnect().remove();
         syncMyPlayer();
+        if (statusEl) {
+          statusEl.innerText = 'Online (agile_command_center)';
+          statusEl.style.color = 'var(--emerald)';
+        }
+      } else if (statusEl) {
+        statusEl.innerText = 'Reconectando...';
+        statusEl.style.color = 'var(--amber)';
       }
     });
 
@@ -1197,9 +1437,11 @@
       document.getElementById('adminTableActions').style.display = isGP ? 'flex' : 'none';
       document.getElementById('storyInputSection').style.display = isGP ? 'block' : 'none';
       document.getElementById('gpTimerControls').style.display = isGP ? 'inline-flex' : 'none';
+      document.getElementById('btnBulkBridgeSync').style.display = isGP ? 'inline-flex' : 'none';
       document.getElementById('qaControlBox').classList.toggle('active', isAnalyst || isGP);
 
       renderDeck();
+      renderStories();
     }
 
     function quickRenameSprint() {
@@ -1707,6 +1949,75 @@
       alert(`Demanda pontuada: ${points} pts (${devHours}h Dev + ${qaHours}h QA = ${totalHours}h Total)!`);
     }
 
+    // Ponte de Integração: Enviar Demanda Individual ao Agile Command Center
+    function sendStoryToCommandCenter(storyKey, silent = false) {
+      if (myRole !== 'facilitator') {
+        if (!silent) alert('Apenas o Facilitador / GP pode enviar demandas para o Backlog.');
+        return false;
+      }
+
+      const story = gameState.stories[storyKey];
+      if (!story || story.points === null || story.points === undefined) {
+        if (!silent) alert('Conclua a estimativa desta demanda antes de enviá-la ao Backlog.');
+        return false;
+      }
+
+      const sprintName = (config.gameName && config.gameName.trim() !== '') ? config.gameName : 'Sprint 14 — Portal Operações';
+      const payload = {
+        pokerSourceKey: storyKey,
+        title: story.title,
+        sprint: sprintName,
+        points: parseFloat(story.points),
+        devHours: parseFloat(story.hours || (story.points * config.hourMultiplier)),
+        qaHours: parseFloat(story.qaHours || 0),
+        totalHours: parseFloat(story.totalHours || ((story.hours || 0) + (story.qaHours || 0))),
+        acceptanceCriteria: story.acceptanceCriteria || '',
+        pdfData: story.pdfData || null,
+        pdfFileName: story.pdfFileName || null,
+        status: 'Backlog',
+        createdBy: 'Abner Maciel (Planning Poker)',
+        syncedAt: new Date().toISOString()
+      };
+
+      // Grava usando a mesma chave da história para evitar duplicação caso reenvie atualizações
+      commandCenterBacklogRef.child(storyKey).set(payload)
+        .then(() => {
+          roomRef.child(`stories/${storyKey}/syncedToCommandCenter`).set(true);
+          if (!silent) {
+            alert(`✅ Demanda "${story.title}" enviada com sucesso para o Backlog do Agile Command Center!`);
+          }
+        })
+        .catch(err => {
+          if (!silent) alert('Erro ao enviar para o Command Center: ' + err.message);
+        });
+
+      return true;
+    }
+
+    // Envio em Lote de Todas as Demandas Estimadas para o Agile Command Center
+    function sendAllEstimatedToCommandCenter() {
+      if (myRole !== 'facilitator') return;
+
+      const entries = Object.entries(gameState.stories).filter(([_, s]) => s && s.title && s.points !== null && s.points !== undefined);
+      if (entries.length === 0) {
+        alert('Nenhuma demanda concluída/estimada disponível para envio.');
+        return;
+      }
+
+      if (!confirm(`Deseja enviar ${entries.length} demanda(s) estimada(s) (com pontos, horas e PDFs) para o Backlog do Agile Command Center?`)) {
+        return;
+      }
+
+      let count = 0;
+      entries.forEach(([key, _]) => {
+        if (sendStoryToCommandCenter(key, true)) {
+          count++;
+        }
+      });
+
+      alert(`🚀 ${count} demanda(s) sincronizada(s) com sucesso na gaveta agile_command_center/backlog!`);
+    }
+
     function addStories() {
       if (myRole !== 'facilitator') {
         alert('Você precisa estar no perfil Facilitador / GP para cadastrar.');
@@ -1730,7 +2041,8 @@
           pdfFileName: null,
           acceptanceCriteria: null,
           qaHours: null,
-          totalHours: null
+          totalHours: null,
+          syncedToCommandCenter: false
         };
         
         gameState.stories[newRef.key] = storyObj;
@@ -1755,26 +2067,90 @@
       }
     }
 
-    function exportSprintReport() {
-      const stories = Object.values(gameState.stories);
+    // Geração da Tabela Executiva de Finalização de Estimativa em PDF
+    function exportSprintPDF() {
+      const stories = Object.values(gameState.stories).filter(s => s && s.title);
       if (stories.length === 0) {
-        alert('Nenhuma demanda cadastrada para exportação.');
+        alert('Nenhuma demanda cadastrada para gerar o relatório PDF.');
         return;
       }
 
-      let csv = 'Demanda;Criterios de Aceite;Pontos Dev;Horas Dev;Horas QA;Total Horas Demanda;Status\n';
+      const sprintName = (config.gameName && config.gameName.trim() !== '') ? config.gameName : 'Sprint 14 — Portal Operações';
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('pt-BR') + ' às ' + now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+
+      document.getElementById('pdfSprintTitle').innerText = sprintName;
+      document.getElementById('pdfEmissionDate').innerText = dateStr;
+      document.getElementById('pdfMetricValue').innerText = config.hourMultiplier;
+
+      let sumPoints = 0;
+      let sumDevHours = 0;
+      let sumQaHours = 0;
+      let sumGrandTotal = 0;
+
+      const tbody = document.getElementById('pdfTableBody');
+      tbody.innerHTML = '';
+
       stories.forEach(s => {
-        const status = s.totalHours ? 'Estimada' : (s.pdfData ? 'Pronta para Voto' : 'Aguardando Requisitos');
-        csv += `"${(s.title || '').replace(/"/g, '""')}";"${(s.acceptanceCriteria || '').replace(/"/g, '""')}";"${s.points || '-'}";"${s.hours || '-'}";"${s.qaHours || '-'}";"${s.totalHours || '-'}";"${status}"\n`;
+        const pts = (s.points !== null && s.points !== undefined) ? parseFloat(s.points) : null;
+        const devH = (s.hours !== null && s.hours !== undefined) ? parseFloat(s.hours) : (pts !== null ? pts * config.hourMultiplier : null);
+        const qaH = (s.qaHours !== null && s.qaHours !== undefined) ? parseFloat(s.qaHours) : null;
+        const totalH = (devH !== null || qaH !== null) ? ((devH || 0) + (qaH || 0)) : null;
+
+        if (pts !== null) sumPoints += pts;
+        if (devH !== null) sumDevHours += devH;
+        if (qaH !== null) sumQaHours += qaH;
+        if (totalH !== null) sumGrandTotal += totalH;
+
+        const statusLabel = (pts !== null) ? '✓ Estimada' : (s.pdfData ? 'Pronta p/ Voto' : 'Aguardando PDF');
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${escapeHtml(s.title)}</strong></td>
+          <td>${escapeHtml(s.acceptanceCriteria || '—')}</td>
+          <td class="text-center">${pts !== null ? pts : '—'}</td>
+          <td class="text-center">${devH !== null ? devH + 'h' : '—'}</td>
+          <td class="text-center">${qaH !== null ? qaH + 'h' : '—'}</td>
+          <td class="text-center"><strong>${totalH !== null ? totalH + 'h' : '—'}</strong></td>
+          <td class="text-center">${statusLabel}</td>
+        `;
+        tbody.appendChild(tr);
       });
 
-      const blob = new Blob(["\ufeff" + csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `Relatorio_Sprint_${(config.gameName || 'Sprint14').replace(/[^a-zA-Z0-9]/g, '_')}.csv`;
-      a.click();
-      URL.revokeObjectURL(url);
+      // Linha de Totais Consolidados
+      const totalRow = document.createElement('tr');
+      totalRow.className = 'pdf-total-row';
+      totalRow.innerHTML = `
+        <td colspan="2">TOTAL CONSOLIDADO DA SPRINT (${stories.length} demandas)</td>
+        <td class="text-center">${sumPoints} pts</td>
+        <td class="text-center">${sumDevHours}h</td>
+        <td class="text-center">${sumQaHours}h</td>
+        <td class="text-center">${sumGrandTotal}h</td>
+        <td class="text-center">—</td>
+      `;
+      tbody.appendChild(totalRow);
+
+      document.getElementById('pdfTotalStories').innerText = stories.length;
+      document.getElementById('pdfTotalPoints').innerText = `${sumPoints} pts`;
+      document.getElementById('pdfTotalDevHours').innerText = `${sumDevHours}h`;
+      document.getElementById('pdfTotalQaHours').innerText = `${sumQaHours}h`;
+      document.getElementById('pdfGrandTotalHours').innerText = `${sumGrandTotal}h`;
+
+      const originalTitle = document.title;
+      document.title = `Estimativa_Final_${sprintName.replace(/[^a-zA-Z0-9]/g, '_')}`;
+
+      setTimeout(() => {
+        window.print();
+        document.title = originalTitle;
+      }, 150);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
     function renderStories() {
@@ -1786,10 +2162,11 @@
         const li = document.createElement('li');
         li.className = `story-item ${gameState.activeStoryKey === key ? 'active' : ''}`;
         
+        const isEstimated = (story.points !== null && story.points !== undefined);
         let statusBadge = '';
         if (!story.pdfData) {
           statusBadge = '<span class="badge-status badge-pending">Aguardando PDF</span>';
-        } else if (story.points === null || story.points === undefined) {
+        } else if (!isEstimated) {
           statusBadge = '<span class="badge-status badge-ready">Pronta para Votação</span>';
         } else {
           statusBadge = `<span class="badge-status badge-done">✓ ${story.totalHours || story.hours}h Total (Dev ${story.hours}h + QA ${story.qaHours || 0}h)</span>`;
@@ -1800,11 +2177,23 @@
           pdfButton = `<button type="button" class="badge-pdf-button" onclick="event.stopPropagation(); openPdfDocument('${key}');">📄 ${story.pdfFileName || 'PDF Anexo'}</button>`;
         }
 
+        let bridgeAction = '';
+        if (isEstimated && myRole === 'facilitator') {
+          if (story.syncedToCommandCenter) {
+            bridgeAction = `<button type="button" class="badge-send-backlog" onclick="event.stopPropagation(); sendStoryToCommandCenter('${key}');" title="Reenviar atualização ao Command Center">✓ No Backlog</button>`;
+          } else {
+            bridgeAction = `<button type="button" class="badge-send-backlog" onclick="event.stopPropagation(); sendStoryToCommandCenter('${key}');">📤 Enviar p/ Backlog</button>`;
+          }
+        } else if (story.syncedToCommandCenter) {
+          bridgeAction = `<span class="badge-status badge-synced">✓ No Backlog</span>`;
+        }
+
         li.innerHTML = `
           <div><strong>${story.title}</strong></div>
           <div class="story-meta">
             ${statusBadge}
             ${pdfButton}
+            ${bridgeAction}
           </div>
         `;
 
