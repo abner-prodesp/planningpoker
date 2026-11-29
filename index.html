@@ -200,7 +200,7 @@
       color: #fff;
     }
 
-    /* Botão Padrão SharePoint / OneDrive (igual à imagem de referência) */
+    /* Botão Padrão SharePoint / OneDrive */
     .btn-sharepoint-link {
       display: inline-flex;
       align-items: center;
@@ -1914,7 +1914,7 @@
         acceptanceElem.innerText = activeStory.acceptanceCriteria ? `Regras: ${activeStory.acceptanceCriteria}` : '';
         if (docUrl) {
           docContainer.innerHTML = `
-            <a href="${escapeHtml(docUrl)}" target="_blank" rel="noopener noreferrer" class="btn-sharepoint-link btn-sharepoint-lg">↗ Abrir no SharePoint / OneDrive</a>
+            <a href="${escapeHtml(docUrl)}" target="_blank" rel="noopener noreferrer" class="btn-sharepoint-link btn-sharepoint-lg">↗ Abrir DOC no Sharepoint / OneDrive</a>
           `;
         } else {
           docContainer.innerHTML = `<span style="font-size: 0.72rem; color: var(--amber);">⚠️ Demanda aguardando link do SharePoint / OneDrive</span>`;
@@ -2263,7 +2263,7 @@
 
         let docButton = '';
         if (docUrl) {
-          docButton = `<a href="${escapeHtml(docUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="btn-sharepoint-link">↗ Abrir no SharePoint / OneDrive</a>`;
+          docButton = `<a href="${escapeHtml(docUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="btn-sharepoint-link">↗ Abrir DOC no Sharepoint / OneDrive</a>`;
         }
 
         let bridgeAction = '';
