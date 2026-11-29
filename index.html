@@ -18,6 +18,10 @@
       --surface-glass: rgba(22, 27, 46, 0.85);
       --surface-glass-card: rgba(33, 41, 71, 0.75);
       --surface-glass-hover: rgba(56, 73, 128, 0.8);
+      --surface-input: #0f172a;
+      --surface-textarea: #0a0f1e;
+      --surface-panel: rgba(20, 28, 48, 0.95);
+      --table-bg: radial-gradient(ellipse at center, rgba(79, 70, 229, 0.25) 0%, rgba(15, 23, 42, 0.85) 75%);
       --border-subtle: rgba(56, 189, 248, 0.25);
       --border-active: rgba(236, 72, 153, 0.7);
       
@@ -31,7 +35,38 @@
       
       --text: #f8fafc;
       --text-muted: #94a3b8;
+      --title-gradient: linear-gradient(90deg, #ffffff, #c7d2fe);
       --danger: #f43f5e;
+      --logo-filter: invert(1) hue-rotate(185deg) brightness(1.25) contrast(1.1);
+      --logo-blend: screen;
+    }
+
+    body.light-mode {
+      --bg-gradient: radial-gradient(circle at 10% 20%, #eef2ff 0%, #f1f5f9 55%, #e2e8f0 100%);
+      --surface-glass: rgba(255, 255, 255, 0.92);
+      --surface-glass-card: rgba(248, 250, 252, 0.96);
+      --surface-glass-hover: rgba(224, 242, 254, 0.95);
+      --surface-input: #ffffff;
+      --surface-textarea: #f8fafc;
+      --surface-panel: rgba(255, 255, 255, 0.98);
+      --table-bg: radial-gradient(ellipse at center, rgba(224, 231, 255, 0.85) 0%, rgba(255, 255, 255, 0.95) 75%);
+      --border-subtle: rgba(14, 116, 144, 0.25);
+      --border-active: rgba(219, 39, 119, 0.65);
+
+      --cyan: #0284c7;
+      --cyan-glow: rgba(2, 132, 199, 0.28);
+      --purple: #7e22ce;
+      --purple-glow: rgba(126, 34, 206, 0.28);
+      --pink: #db2777;
+      --amber: #d97706;
+      --emerald: #059669;
+
+      --text: #0f172a;
+      --text-muted: #475569;
+      --title-gradient: linear-gradient(90deg, #0f172a, #1e3a8a);
+      --danger: #e11d48;
+      --logo-filter: none;
+      --logo-blend: normal;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
@@ -42,6 +77,7 @@
       display: flex; 
       height: 100vh; 
       overflow: hidden; 
+      transition: background 0.25s ease, color 0.25s ease;
     }
 
     /* Barra Lateral */
@@ -51,9 +87,9 @@
       border-right: 1px solid var(--border-subtle); 
       display: flex; 
       flex-direction: column; 
-      box-shadow: 10px 0 30px rgba(0, 0, 0, 0.5);
+      box-shadow: 10px 0 30px rgba(0, 0, 0, 0.18);
       z-index: 20;
-      transition: margin-left 0.3s ease;
+      transition: margin-left 0.3s ease, background 0.25s ease;
     }
 
     aside.collapsed {
@@ -63,7 +99,7 @@
     .sidebar-header { 
       padding: 18px 20px; 
       border-bottom: 1px solid var(--border-subtle); 
-      background: linear-gradient(180deg, rgba(157, 78, 221, 0.15) 0%, transparent 100%);
+      background: linear-gradient(180deg, rgba(157, 78, 221, 0.12) 0%, transparent 100%);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -72,7 +108,7 @@
     .sidebar-header h2 { 
       font-size: 1.05rem; 
       letter-spacing: 1px;
-      background: linear-gradient(90deg, #00f2fe, #4facfe, #9d4edd);
+      background: linear-gradient(90deg, var(--cyan), #4facfe, var(--purple));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       text-transform: uppercase;
@@ -82,16 +118,16 @@
     .story-input-container { 
       padding: 14px 18px; 
       border-bottom: 1px solid var(--border-subtle); 
-      background: rgba(10, 15, 30, 0.4);
+      background: rgba(10, 15, 30, 0.08);
     }
 
     textarea { 
       width: 100%; 
       height: 75px; 
-      background: #0a0f1e; 
+      background: var(--surface-textarea); 
       border: 1px solid var(--border-subtle); 
       border-radius: 10px; 
-      color: #ffffff; 
+      color: var(--text); 
       padding: 10px; 
       resize: none; 
       font-size: 0.85rem; 
@@ -112,48 +148,49 @@
       font-weight: 700; 
       border-radius: 9px; 
       transition: transform 0.2s ease, box-shadow 0.2s ease; 
-      box-shadow: 0 4px 15px rgba(0, 242, 254, 0.3);
+      box-shadow: 0 4px 15px rgba(0, 242, 254, 0.25);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
       font-size: 0.82rem;
+      text-decoration: none;
     }
 
     .btn:hover { 
       transform: translateY(-1px); 
-      box-shadow: 0 6px 20px rgba(157, 78, 221, 0.5);
+      box-shadow: 0 6px 20px rgba(157, 78, 221, 0.45);
       color: #fff;
     }
 
     .btn-secondary { 
-      background: rgba(255, 255, 255, 0.08); 
+      background: rgba(148, 163, 184, 0.14); 
       color: var(--text); 
-      border: 1px solid rgba(255, 255, 255, 0.15); 
+      border: 1px solid var(--border-subtle); 
       box-shadow: none;
     }
 
     .btn-secondary:hover { 
-      color: #fff; 
-      background: rgba(255, 255, 255, 0.15); 
+      color: var(--text); 
+      background: rgba(148, 163, 184, 0.24); 
       border-color: var(--cyan);
     }
 
     .btn-success {
       background: linear-gradient(135deg, #10b981 0%, #059669 100%);
       color: #fff;
-      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.28);
     }
 
     .btn-bridge {
       background: linear-gradient(135deg, #9d4edd 0%, #6366f1 100%);
       color: #fff;
-      box-shadow: 0 4px 15px rgba(157, 78, 221, 0.35);
+      box-shadow: 0 4px 15px rgba(157, 78, 221, 0.32);
     }
 
     .btn-danger {
-      background: rgba(244, 63, 94, 0.25);
-      color: #fca5a5;
+      background: rgba(244, 63, 94, 0.18);
+      color: var(--danger);
       border: 1px solid rgba(244, 63, 94, 0.4);
       box-shadow: none;
     }
@@ -183,13 +220,13 @@
 
     .story-item:hover { 
       border-color: var(--cyan); 
-      background: rgba(0, 242, 254, 0.12); 
+      background: var(--surface-glass-hover); 
     }
 
     .story-item.active { 
       border-color: var(--pink); 
-      background: linear-gradient(90deg, rgba(255, 0, 127, 0.2) 0%, rgba(157, 78, 221, 0.15) 100%);
-      box-shadow: 0 0 15px rgba(255, 0, 127, 0.25);
+      background: linear-gradient(90deg, rgba(255, 0, 127, 0.16) 0%, rgba(157, 78, 221, 0.14) 100%);
+      box-shadow: 0 0 15px rgba(255, 0, 127, 0.2);
     }
 
     .story-meta {
@@ -208,10 +245,10 @@
       text-transform: uppercase;
     }
 
-    .badge-pending { background: rgba(245, 158, 11, 0.2); border: 1px solid var(--amber); color: #fcd34d; }
-    .badge-ready { background: rgba(0, 242, 254, 0.2); border: 1px solid var(--cyan); color: #67e8f9; }
-    .badge-done { background: rgba(16, 185, 129, 0.2); border: 1px solid var(--emerald); color: #6ee7b7; }
-    .badge-synced { background: rgba(157, 78, 221, 0.25); border: 1px solid var(--purple); color: #e9d5ff; }
+    .badge-pending { background: rgba(245, 158, 11, 0.18); border: 1px solid var(--amber); color: var(--amber); }
+    .badge-ready { background: rgba(0, 242, 254, 0.16); border: 1px solid var(--cyan); color: var(--cyan); }
+    .badge-done { background: rgba(16, 185, 129, 0.18); border: 1px solid var(--emerald); color: var(--emerald); }
+    .badge-synced { background: rgba(157, 78, 221, 0.2); border: 1px solid var(--purple); color: var(--purple); }
 
     .badge-pdf-button {
       font-size: 0.72rem;
@@ -227,9 +264,9 @@
       font-size: 0.68rem;
       padding: 2px 8px;
       border-radius: 5px;
-      background: rgba(157, 78, 221, 0.25);
+      background: rgba(157, 78, 221, 0.22);
       border: 1px solid var(--purple);
-      color: #f3e8ff;
+      color: var(--text);
       cursor: pointer;
       font-weight: 700;
       transition: all 0.2s ease;
@@ -266,6 +303,8 @@
       margin-bottom: 12px; 
       padding-bottom: 12px; 
       border-bottom: 1px solid var(--border-subtle); 
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     .brand-section { display: flex; align-items: center; gap: 14px; }
@@ -274,7 +313,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(148, 163, 184, 0.08);
       padding: 6px 12px;
       border-radius: 12px;
       border: 1px solid rgba(157, 78, 221, 0.3);
@@ -284,8 +323,8 @@
       height: 36px;
       width: auto;
       object-fit: contain;
-      filter: invert(1) hue-rotate(185deg) brightness(1.25) contrast(1.1);
-      mix-blend-mode: screen;
+      filter: var(--logo-filter);
+      mix-blend-mode: var(--logo-blend);
     }
 
     .room-title-row {
@@ -297,14 +336,14 @@
     .room-info h1 { 
       font-size: 1.3rem; 
       font-weight: 800;
-      background: linear-gradient(90deg, #ffffff, #c7d2fe);
+      background: var(--title-gradient);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     .btn-edit-title {
       background: rgba(0, 242, 254, 0.12);
-      border: 1px solid rgba(0, 242, 254, 0.35);
+      border: 1px solid var(--cyan);
       color: var(--cyan);
       border-radius: 6px;
       padding: 3px 7px;
@@ -315,14 +354,14 @@
 
     .btn-edit-title:hover {
       background: var(--cyan);
-      color: #030712;
+      color: #ffffff;
     }
 
-    .user-profile { display: flex; align-items: center; gap: 10px; }
+    .user-profile { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .active-user-badge {
       background: rgba(0, 242, 254, 0.12);
-      border: 1px solid rgba(0, 242, 254, 0.35);
+      border: 1px solid var(--cyan);
       color: var(--cyan);
       padding: 7px 12px;
       border-radius: 9px;
@@ -333,8 +372,8 @@
       gap: 6px;
     }
 
-    select, input[type="text"], input[type="number"], input[type="password"] { 
-      background: #0f172a; 
+    select, input[type="text"], input[type="url"], input[type="number"], input[type="password"] { 
+      background: var(--surface-input); 
       border: 1px solid var(--border-subtle); 
       color: var(--text); 
       padding: 8px 12px; 
@@ -372,8 +411,8 @@
     }
 
     .timer-display { font-size: 1.25rem; font-weight: 800; color: var(--cyan); min-width: 56px; font-variant-numeric: tabular-nums; }
-    .timer-display.amber { color: #fcd34d; }
-    .timer-display.urgent { color: #fda4af; }
+    .timer-display.amber { color: var(--amber); }
+    .timer-display.urgent { color: var(--danger); }
 
     .timebox-custom-input {
       width: 62px !important;
@@ -398,17 +437,17 @@
 
     .alarm-banner.warning-amber {
       display: flex;
-      background: linear-gradient(90deg, rgba(245, 158, 11, 0.28), rgba(217, 119, 6, 0.38));
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.24), rgba(217, 119, 6, 0.32));
       border: 2px solid var(--amber);
-      color: #fef3c7;
+      color: var(--text);
       animation: pulseAmber 1s infinite alternate;
     }
 
     .alarm-banner.warning-red {
       display: flex;
-      background: linear-gradient(90deg, rgba(244, 63, 94, 0.35), rgba(225, 29, 72, 0.45));
+      background: linear-gradient(90deg, rgba(244, 63, 94, 0.32), rgba(225, 29, 72, 0.42));
       border: 2px solid var(--danger);
-      color: #ffffff;
+      color: var(--text);
       animation: pulseRed 0.55s infinite alternate;
     }
 
@@ -430,9 +469,9 @@
       gap: 8px;
       padding: 8px 14px;
       border-radius: 10px;
-      background: linear-gradient(90deg, rgba(16, 185, 129, 0.25), rgba(5, 150, 105, 0.35));
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.2), rgba(5, 150, 105, 0.28));
       border: 1px solid var(--emerald);
-      color: #ecfdf5;
+      color: var(--text);
       font-weight: 700;
       font-size: 0.85rem;
     }
@@ -450,7 +489,7 @@
     /* Painel do Analista de Requisitos */
     .qa-box {
       display: none;
-      background: rgba(20, 28, 48, 0.95);
+      background: var(--surface-panel);
       border: 1px solid var(--cyan);
       border-radius: 14px;
       padding: 14px 18px;
@@ -463,20 +502,9 @@
 
     .qa-form-grid {
       display: grid;
-      grid-template-columns: 1.5fr 1.5fr 0.8fr auto;
+      grid-template-columns: 1.7fr 1.4fr 0.7fr auto;
       gap: 12px;
       align-items: flex-end;
-    }
-
-    .file-input-wrapper input[type="file"] {
-      display: block;
-      width: 100%;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      background: #0a0f1e;
-      padding: 6px;
-      border: 1px dashed var(--border-subtle);
-      border-radius: 8px;
     }
 
     /* Mesa Central */
@@ -485,7 +513,7 @@
       flex-direction: column; 
       align-items: center; 
       justify-content: center; 
-      background: radial-gradient(ellipse at center, rgba(79, 70, 229, 0.25) 0%, rgba(15, 23, 42, 0.85) 75%); 
+      background: var(--table-bg); 
       border: 2px solid rgba(157, 78, 221, 0.35); 
       border-radius: 20px; 
       padding: 20px 16px; 
@@ -506,9 +534,9 @@
 
     .current-topic { text-align: center; margin-bottom: 14px; max-width: 85%; }
     .current-topic span { font-size: 0.72rem; color: var(--cyan); text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700; }
-    .current-topic h3 { font-size: 1.15rem; color: #fff; margin-top: 4px; font-weight: 700; }
+    .current-topic h3 { font-size: 1.15rem; color: var(--text); margin-top: 4px; font-weight: 700; }
     .current-topic-acceptance { margin-top: 4px; font-size: 0.78rem; color: var(--text-muted); font-style: italic; }
-    .current-pdf-access { margin-top: 6px; display: flex; gap: 10px; justify-content: center; align-items: center; }
+    .current-pdf-access { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; }
 
     .players-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-bottom: 12px; }
     .player-card { display: flex; flex-direction: column; align-items: center; gap: 6px; }
@@ -516,8 +544,8 @@
     .player-card .card-box { 
       width: 52px; 
       height: 76px; 
-      background: rgba(255, 255, 255, 0.05); 
-      border: 2px dashed rgba(255, 255, 255, 0.25); 
+      background: rgba(148, 163, 184, 0.12); 
+      border: 2px dashed rgba(148, 163, 184, 0.45); 
       border-radius: 10px; 
       display: flex; 
       align-items: center; 
@@ -541,13 +569,13 @@
       border-color: transparent;
     }
 
-    .player-name { font-size: 0.78rem; color: #cbd5e1; font-weight: 600; }
+    .player-name { font-size: 0.78rem; color: var(--text); font-weight: 600; }
     .table-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 6px; }
 
     /* Painel de Divergências GP */
     .debate-panel {
       display: none;
-      background: rgba(20, 28, 48, 0.95);
+      background: var(--surface-panel);
       border: 1px solid var(--purple);
       border-radius: 14px;
       padding: 14px 18px;
@@ -559,13 +587,13 @@
     .debate-header h4 { font-size: 0.86rem; color: var(--cyan); text-transform: uppercase; }
 
     .debate-grid { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 10px; align-items: center; }
-    .debate-card { background: rgba(255, 255, 255, 0.05); padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.1); }
+    .debate-card { background: rgba(148, 163, 184, 0.08); padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border-subtle); }
     .debate-card.min { border-color: rgba(56, 189, 248, 0.5); }
     .debate-card.max { border-color: rgba(244, 63, 94, 0.5); }
     .debate-card span { font-size: 0.68rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; display: block; }
     .debate-card strong { font-size: 0.95rem; display: block; }
-    .debate-card small { font-size: 0.72rem; color: #cbd5e1; }
-    .debate-script { background: rgba(157, 78, 221, 0.15); border-left: 3px solid var(--purple); padding: 8px 10px; font-size: 0.75rem; line-height: 1.35; }
+    .debate-card small { font-size: 0.72rem; color: var(--text-muted); }
+    .debate-script { background: rgba(157, 78, 221, 0.14); border-left: 3px solid var(--purple); padding: 8px 10px; font-size: 0.75rem; line-height: 1.35; }
 
     /* Métricas */
     .metrics-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 12px; }
@@ -594,7 +622,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      background: rgba(15, 23, 42, 0.9);
+      background: var(--surface-glass);
       border: 1px solid var(--border-subtle);
       padding: 4px 10px;
       border-radius: 10px;
@@ -646,20 +674,34 @@
     .deck-card span { font-size: 0.6rem; font-weight: 600; margin-top: 2px; opacity: 0.85; }
 
     /* Rodapé */
-    .system-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; margin-top: 4px; border-top: 1px solid rgba(255, 255, 255, 0.08); font-size: 0.72rem; color: var(--text-muted); }
+    .system-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; margin-top: 4px; border-top: 1px solid var(--border-subtle); font-size: 0.72rem; color: var(--text-muted); }
     .system-footer strong { color: var(--cyan); }
 
     /* Modais */
     .modal-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(3, 7, 18, 0.85); display: none; align-items: center; justify-content: center; z-index: 999; }
     .modal-overlay.active { display: flex !important; }
-    .modal-box { background: #12182b; border: 1px solid var(--border-active); border-radius: 16px; width: 480px; max-width: 90%; padding: 22px; }
-    .modal-box.modal-large { width: 85vw; height: 85vh; max-width: 1200px; display: flex; flex-direction: column; }
-    .modal-box h3 { margin-bottom: 12px; color: var(--cyan); display: flex; justify-content: space-between; align-items: center; font-size: 1.15rem; }
+    .modal-box { background: var(--surface-panel); color: var(--text); border: 1px solid var(--border-active); border-radius: 16px; width: 480px; max-width: 90%; padding: 22px; }
+    .modal-box.modal-large { width: 88vw; height: 88vh; max-width: 1280px; display: flex; flex-direction: column; }
+    .modal-box h3 { margin-bottom: 12px; color: var(--cyan); display: flex; justify-content: space-between; align-items: center; font-size: 1.1rem; gap: 12px; }
     .form-group { margin-bottom: 12px; }
     .form-group label { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 4px; }
     .form-group input, .form-group select { width: 100%; }
     .checkbox-group { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
     .modal-footer { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+
+    .doc-viewer-notice {
+      background: rgba(0, 242, 254, 0.08);
+      border: 1px solid rgba(0, 242, 254, 0.25);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
 
     /* Área de Impressão PDF (Oculta na tela normal, visível apenas ao exportar PDF) */
     #pdfPrintReport {
@@ -868,15 +910,21 @@
     </div>
   </div>
 
-  <!-- Modal Visualizador Embutido de PDF -->
-  <div class="modal-overlay" id="pdfViewerModal">
+  <!-- Modal Visualizador Rápido de Documento (SharePoint / OneDrive) -->
+  <div class="modal-overlay" id="docViewerModal">
     <div class="modal-box modal-large">
       <h3>
-        <span id="pdfViewerTitle">📄 Requisitos da Demanda</span>
-        <button class="btn btn-secondary" onclick="closePdfModal()" style="padding: 2px 8px;">✕</button>
+        <span id="docViewerTitle">📄 Documento de Requisitos (SharePoint / OneDrive)</span>
+        <div style="display: flex; gap: 8px; align-items: center;">
+          <a id="docExternalLinkBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn" style="padding: 5px 12px; font-size: 0.78rem;">↗ Abrir no SharePoint / OneDrive</a>
+          <button class="btn btn-secondary" onclick="closeDocModal()" style="padding: 4px 10px;">✕</button>
+        </div>
       </h3>
-      <div style="flex: 1; border-radius: 10px; overflow: hidden; background: #070a13; border: 1px solid var(--border-subtle); margin-top: 10px;">
-        <iframe id="pdfViewerIframe" src="" style="width: 100%; height: 100%; border: none;"></iframe>
+      <div class="doc-viewer-notice">
+        <span>📁 <strong>Repositório Oficial Prodesp:</strong> Visualização rápida embutida. Caso o navegador bloqueie a exibição interna por política corporativa, clique em <strong>↗ Abrir no SharePoint / OneDrive</strong> ao lado.</span>
+      </div>
+      <div style="flex: 1; border-radius: 10px; overflow: hidden; background: #ffffff; border: 1px solid var(--border-subtle);">
+        <iframe id="docViewerIframe" src="" style="width: 100%; height: 100%; border: none;"></iframe>
       </div>
     </div>
   </div>
@@ -985,6 +1033,7 @@
       </div>
 
       <div class="user-profile">
+        <button type="button" class="btn btn-secondary" id="btnThemeToggle" onclick="toggleTheme()" title="Alternar entre Modo Escuro e Modo Claro">☀️ Modo Claro</button>
         <button class="btn btn-secondary" id="btnOpenConfig" style="display: none;" onclick="openConfigModal()">⚙️ Configurações</button>
         <div class="active-user-badge" id="activeUserBadge">👤 Observador</div>
         <select id="userProfileSelect" onchange="onProfileSelectChange()">
@@ -1026,24 +1075,24 @@
       </div>
     </div>
 
-    <!-- Painel do Analista de Requisitos / QA -->
+    <!-- Painel do Analista de Requisitos / QA (Link SharePoint / OneDrive) -->
     <div class="qa-box" id="qaControlBox">
       <div class="qa-header">
         <h4>📋 Gestão de Requisitos & Critérios de Aceite (QA)</h4>
         <span style="font-size: 0.74rem; color: var(--text-muted);" id="qaSelectedStoryName">Selecione uma tarefa para editar</span>
       </div>
       <div class="qa-form-grid">
-        <div class="file-input-wrapper">
-          <label style="font-size: 0.72rem; color: var(--text-muted); display: block; margin-bottom: 4px;">Arquivo PDF:</label>
-          <input type="file" id="inputQaPdfFile" accept="application/pdf">
-          <small id="lblCurrentPdfName" style="font-size: 0.7rem; color: var(--cyan); display: block; margin-top: 3px;"></small>
+        <div>
+          <label for="inputQaDocUrl" style="font-size: 0.72rem; color: var(--text-muted); display: block; margin-bottom: 4px;">Link do SharePoint ou OneDrive (Padrão Prodesp):</label>
+          <input type="url" id="inputQaDocUrl" placeholder="https://prodesp.sharepoint.com/..." style="width: 100%;">
+          <small id="lblCurrentDocStatus" style="font-size: 0.7rem; color: var(--cyan); display: block; margin-top: 3px;"></small>
         </div>
         <div>
-          <label style="font-size: 0.72rem; color: var(--text-muted); display: block; margin-bottom: 4px;">Critérios de Aceite (Resumo):</label>
+          <label for="inputQaAcceptance" style="font-size: 0.72rem; color: var(--text-muted); display: block; margin-bottom: 4px;">Critérios de Aceite (Resumo):</label>
           <input type="text" id="inputQaAcceptance" placeholder="Ex: Regra da validação de biometria" style="width: 100%;">
         </div>
         <div>
-          <label style="font-size: 0.72rem; color: var(--text-muted); display: block; margin-bottom: 4px;">Horas QA:</label>
+          <label for="inputQaTestHours" style="font-size: 0.72rem; color: var(--text-muted); display: block; margin-bottom: 4px;">Horas QA:</label>
           <input type="number" id="inputQaTestHours" placeholder="Horas" min="0" step="0.5" style="width: 100%;">
         </div>
         <div>
@@ -1058,7 +1107,7 @@
         <span>História em Votação</span>
         <h3 id="activeStoryTitle">Aguardando seleção...</h3>
         <p class="current-topic-acceptance" id="activeStoryAcceptance"></p>
-        <div id="activeStoryPdfContainer" class="current-pdf-access"></div>
+        <div id="activeStoryDocContainer" class="current-pdf-access"></div>
       </div>
 
       <div class="players-grid" id="playersGrid"></div>
@@ -1140,6 +1189,26 @@
   </main>
 
   <script>
+    // Controle de Tema (Dark Mode padrão com opção de Light Mode)
+    function applySavedTheme() {
+      const savedTheme = localStorage.getItem('poker_theme') || 'dark';
+      const isLight = savedTheme === 'light';
+      document.body.classList.toggle('light-mode', isLight);
+      const toggleBtn = document.getElementById('btnThemeToggle');
+      if (toggleBtn) {
+        toggleBtn.innerText = isLight ? '🌙 Dark Mode' : '☀️ Light Mode';
+      }
+    }
+
+    function toggleTheme() {
+      const isCurrentlyLight = document.body.classList.contains('light-mode');
+      const nextTheme = isCurrentlyLight ? 'dark' : 'light';
+      localStorage.setItem('poker_theme', nextTheme);
+      applySavedTheme();
+    }
+
+    applySavedTheme();
+
     // Catálogo de Perfis Nominais e Senhas
     const PROFILES = {
       observer: {
@@ -1200,7 +1269,8 @@
     firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
     const roomRef = db.ref('rooms/sprint14');
-    // Gaveta de integração direta com o Agile Command Center
+    // Gaveta oficial de integração com o Portal Operações / Agile Command Center
+    const pokerInboxRef = db.ref('agile_command_center/poker_inbox');
     const commandCenterBacklogRef = db.ref('agile_command_center/backlog');
 
     const DECKS = {
@@ -1248,6 +1318,26 @@
     let audioCtx = null;
 
     document.getElementById('userProfileSelect').value = currentProfileKey;
+
+    // Helper para recuperar URL do documento (compatível com docUrl e reqDoc.url)
+    function getStoryDocUrl(story) {
+      if (!story) return '';
+      if (story.docUrl && story.docUrl.trim() !== '') return story.docUrl.trim();
+      if (story.reqDoc && story.reqDoc.url && story.reqDoc.url.trim() !== '') return story.reqDoc.url.trim();
+      return '';
+    }
+
+    function isValidCorporateDocUrl(url) {
+      if (!url) return false;
+      const trimmed = url.trim();
+      if (!/^https?:\/\//i.test(trimmed)) return false;
+      const lower = trimmed.toLowerCase();
+      return (
+        lower.includes('sharepoint.com') ||
+        lower.includes('onedrive') ||
+        lower.includes('1drv.ms')
+      );
+    }
 
     // Motor Sonoro Progressivo (Web Audio API)
     function initAudio() {
@@ -1317,7 +1407,7 @@
         myPlayerRef.onDisconnect().remove();
         syncMyPlayer();
         if (statusEl) {
-          statusEl.innerText = 'Online (agile_command_center)';
+          statusEl.innerText = 'Online (poker_inbox)';
           statusEl.style.color = 'var(--emerald)';
         }
       } else if (statusEl) {
@@ -1517,8 +1607,9 @@
       if (myRole !== 'dev') return;
       
       const activeStory = gameState.activeStoryKey ? gameState.stories[gameState.activeStoryKey] : null;
-      if (!activeStory || !activeStory.pdfData) {
-        alert('Esta história ainda está aguardando o upload do PDF de requisitos pelo Analista.');
+      const docUrl = getStoryDocUrl(activeStory);
+      if (!activeStory || !docUrl) {
+        alert('Esta história ainda está aguardando o link do SharePoint / OneDrive pelo Analista.');
         return;
       }
 
@@ -1548,8 +1639,9 @@
       if (myRole !== 'dev') return;
 
       const activeStory = gameState.activeStoryKey ? gameState.stories[gameState.activeStoryKey] : null;
-      if (!activeStory || !activeStory.pdfData) {
-        alert('Esta história ainda está aguardando o upload do PDF de requisitos pelo Analista.');
+      const docUrl = getStoryDocUrl(activeStory);
+      if (!activeStory || !docUrl) {
+        alert('Esta história ainda está aguardando o link do SharePoint / OneDrive pelo Analista.');
         return;
       }
 
@@ -1712,35 +1804,48 @@
       }
     }
 
-    function openPdfDocument(storyKey) {
+    // Visualização Rápida do Link Corporativo (SharePoint / OneDrive)
+    function openDocViewer(storyKey) {
       const story = gameState.stories[storyKey];
-      if (!story || !story.pdfData) {
-        alert('Documento PDF não anexado.');
+      const docUrl = getStoryDocUrl(story);
+      if (!story || !docUrl) {
+        alert('Link do SharePoint / OneDrive não informado para esta demanda.');
         return;
       }
-      document.getElementById('pdfViewerTitle').innerText = `📄 ${story.pdfFileName || 'Requisitos da Demanda'}`;
-      document.getElementById('pdfViewerIframe').src = story.pdfData;
-      document.getElementById('pdfViewerModal').classList.add('active');
+
+      let embedUrl = docUrl;
+      if (docUrl.includes('sharepoint.com') && !docUrl.includes('action=embedview') && !docUrl.includes('web=1')) {
+        embedUrl = docUrl + (docUrl.includes('?') ? '&web=1' : '?web=1');
+      }
+
+      document.getElementById('docViewerTitle').innerText = `📄 ${story.title}`;
+      document.getElementById('docExternalLinkBtn').href = docUrl;
+      document.getElementById('docViewerIframe').src = embedUrl;
+      document.getElementById('docViewerModal').classList.add('active');
     }
 
-    function closePdfModal() {
-      document.getElementById('pdfViewerModal').classList.remove('active');
-      document.getElementById('pdfViewerIframe').src = "";
+    function closeDocModal() {
+      document.getElementById('docViewerModal').classList.remove('active');
+      document.getElementById('docViewerIframe').src = "";
     }
 
     function syncQaBoxFields() {
       if (!gameState.activeStoryKey || !gameState.stories[gameState.activeStoryKey]) {
         document.getElementById('qaSelectedStoryName').innerText = 'Selecione uma tarefa à esquerda para gerenciar';
-        document.getElementById('inputQaPdfFile').value = '';
-        document.getElementById('lblCurrentPdfName').innerText = '';
+        document.getElementById('inputQaDocUrl').value = '';
+        document.getElementById('lblCurrentDocStatus').innerText = '';
         document.getElementById('inputQaAcceptance').value = '';
         document.getElementById('inputQaTestHours').value = '';
         return;
       }
 
       const curStory = gameState.stories[gameState.activeStoryKey];
+      const docUrl = getStoryDocUrl(curStory);
       document.getElementById('qaSelectedStoryName').innerText = `Editando: ${curStory.title}`;
-      document.getElementById('lblCurrentPdfName').innerText = curStory.pdfFileName ? `Anexo atual: ${curStory.pdfFileName}` : 'Nenhum PDF anexado';
+      document.getElementById('inputQaDocUrl').value = docUrl;
+      document.getElementById('lblCurrentDocStatus').innerText = docUrl
+        ? '✓ Link SharePoint / OneDrive vinculado e liberado'
+        : 'Nenhum link corporativo vinculado ainda';
       document.getElementById('inputQaAcceptance').value = curStory.acceptanceCriteria || '';
       document.getElementById('inputQaTestHours').value = (curStory.qaHours !== undefined && curStory.qaHours !== null) ? curStory.qaHours : '';
     }
@@ -1755,39 +1860,42 @@
         return;
       }
 
-      const fileInput = document.getElementById('inputQaPdfFile');
-      const file = fileInput.files[0];
+      const docUrl = document.getElementById('inputQaDocUrl').value.trim();
       const qaHoursVal = document.getElementById('inputQaTestHours').value.trim();
       const qaHours = qaHoursVal !== '' ? (parseFloat(qaHoursVal) || 0) : null;
       const acceptance = document.getElementById('inputQaAcceptance').value.trim();
       const curStory = gameState.stories[gameState.activeStoryKey] || {};
 
+      if (!docUrl) {
+        alert('Informe o Link do SharePoint ou OneDrive (Padrão Prodesp) para liberar a demanda.');
+        return;
+      }
+
+      if (!isValidCorporateDocUrl(docUrl)) {
+        alert('URL inválida! O link deve começar com http:// ou https:// e pertencer ao domínio corporativo (sharepoint.com, onedrive ou 1drv.ms).');
+        return;
+      }
+
       const updateData = {
+        docUrl: docUrl,
+        reqDoc: {
+          title: curStory.title || 'Documento de Requisitos',
+          url: docUrl,
+          repo: 'SharePoint / OneDrive (Prodesp)',
+          source: 'Planning Poker'
+        },
         acceptanceCriteria: acceptance,
         qaHours: qaHours,
         totalHours: (curStory.points !== undefined && curStory.points !== null) ? ((curStory.hours || 0) + (qaHours || 0)) : null
       };
 
-      if (file) {
-        if (file.type !== 'application/pdf') {
-          alert('Por favor, selecione exclusivamente um arquivo PDF.');
-          return;
-        }
-
-        const reader = new FileReader();
-        reader.onload = function(e) {
-          updateData.pdfData = e.target.result;
-          updateData.pdfFileName = file.name;
-
-          roomRef.child(`stories/${gameState.activeStoryKey}`).update(updateData);
-          alert('PDF e dados de QA salvos e liberados com sucesso!');
-          fileInput.value = '';
-        };
-        reader.readAsDataURL(file);
-      } else {
-        roomRef.child(`stories/${gameState.activeStoryKey}`).update(updateData);
-        alert('Dados da demanda atualizados com sucesso!');
-      }
+      roomRef.child(`stories/${gameState.activeStoryKey}`).update(updateData)
+        .then(() => {
+          alert('Link do SharePoint / OneDrive e dados de QA salvos e liberados com sucesso!');
+        })
+        .catch(err => {
+          alert('Erro ao salvar no banco de dados: ' + err.message);
+        });
     }
 
     function renderTable() {
@@ -1835,19 +1943,23 @@
       const debatePanel = document.getElementById('debatePanel');
       const activeStory = gameState.activeStoryKey ? gameState.stories[gameState.activeStoryKey] : null;
 
-      const pdfContainer = document.getElementById('activeStoryPdfContainer');
+      const docContainer = document.getElementById('activeStoryDocContainer');
       const acceptanceElem = document.getElementById('activeStoryAcceptance');
 
       if (activeStory) {
+        const docUrl = getStoryDocUrl(activeStory);
         acceptanceElem.innerText = activeStory.acceptanceCriteria ? `Regras: ${activeStory.acceptanceCriteria}` : '';
-        if (activeStory.pdfData) {
-          pdfContainer.innerHTML = `<button type="button" class="btn btn-secondary" onclick="openPdfDocument('${gameState.activeStoryKey}')" style="font-size: 0.76rem; padding: 4px 10px;">📄 Visualizar PDF (${activeStory.pdfFileName || 'doc.pdf'})</button>`;
+        if (docUrl) {
+          docContainer.innerHTML = `
+            <button type="button" class="btn btn-secondary" onclick="openDocViewer('${gameState.activeStoryKey}')" style="font-size: 0.76rem; padding: 4px 10px;">📄 Visualizar Documento (SharePoint / OneDrive)</button>
+            <a href="${escapeHtml(docUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="font-size: 0.76rem; padding: 4px 10px;">↗ Nova Aba</a>
+          `;
         } else {
-          pdfContainer.innerHTML = `<span style="font-size: 0.72rem; color: var(--amber);">⚠️ Demanda aguardando PDF de requisitos</span>`;
+          docContainer.innerHTML = `<span style="font-size: 0.72rem; color: var(--amber);">⚠️ Demanda aguardando link do SharePoint / OneDrive</span>`;
         }
       } else {
         acceptanceElem.innerText = '';
-        pdfContainer.innerHTML = '';
+        docContainer.innerHTML = '';
       }
 
       if (gameState.revealed && numericVotes.length > 0 && config.calcScore) {
@@ -1949,7 +2061,7 @@
       alert(`Demanda pontuada: ${points} pts (${devHours}h Dev + ${qaHours}h QA = ${totalHours}h Total)!`);
     }
 
-    // Ponte de Integração: Enviar Demanda Individual ao Agile Command Center
+    // Ponte de Integração: Enviar Demanda Individual ao Portal Operações (poker_inbox + backlog)
     function sendStoryToCommandCenter(storyKey, silent = false) {
       if (myRole !== 'facilitator') {
         if (!silent) alert('Apenas o Facilitador / GP pode enviar demandas para o Backlog.');
@@ -1959,6 +2071,12 @@
       const story = gameState.stories[storyKey];
       if (!story || story.points === null || story.points === undefined) {
         if (!silent) alert('Conclua a estimativa desta demanda antes de enviá-la ao Backlog.');
+        return false;
+      }
+
+      const docUrl = getStoryDocUrl(story);
+      if (!docUrl || !isValidCorporateDocUrl(docUrl)) {
+        if (!silent) alert('Esta demanda precisa ter um Link válido do SharePoint ou OneDrive (Padrão Prodesp) antes do envio.');
         return false;
       }
 
@@ -1972,29 +2090,36 @@
         qaHours: parseFloat(story.qaHours || 0),
         totalHours: parseFloat(story.totalHours || ((story.hours || 0) + (story.qaHours || 0))),
         acceptanceCriteria: story.acceptanceCriteria || '',
-        pdfData: story.pdfData || null,
-        pdfFileName: story.pdfFileName || null,
+        docUrl: docUrl,
+        reqDoc: {
+          title: story.title,
+          url: docUrl,
+          repo: 'SharePoint / OneDrive (Prodesp)',
+          source: 'Planning Poker'
+        },
         status: 'Backlog',
         createdBy: 'Abner Maciel (Planning Poker)',
         syncedAt: new Date().toISOString()
       };
 
-      // Grava usando a mesma chave da história para evitar duplicação caso reenvie atualizações
-      commandCenterBacklogRef.child(storyKey).set(payload)
+      Promise.all([
+        pokerInboxRef.child(storyKey).set(payload),
+        commandCenterBacklogRef.child(storyKey).set(payload)
+      ])
         .then(() => {
           roomRef.child(`stories/${storyKey}/syncedToCommandCenter`).set(true);
           if (!silent) {
-            alert(`✅ Demanda "${story.title}" enviada com sucesso para o Backlog do Agile Command Center!`);
+            alert(`✅ Demanda "${story.title}" enviada com sucesso para agile_command_center/poker_inbox!`);
           }
         })
         .catch(err => {
-          if (!silent) alert('Erro ao enviar para o Command Center: ' + err.message);
+          if (!silent) alert('Erro ao enviar para o Portal Operações: ' + err.message);
         });
 
       return true;
     }
 
-    // Envio em Lote de Todas as Demandas Estimadas para o Agile Command Center
+    // Envio em Lote de Todas as Demandas Estimadas
     function sendAllEstimatedToCommandCenter() {
       if (myRole !== 'facilitator') return;
 
@@ -2004,7 +2129,7 @@
         return;
       }
 
-      if (!confirm(`Deseja enviar ${entries.length} demanda(s) estimada(s) (com pontos, horas e PDFs) para o Backlog do Agile Command Center?`)) {
+      if (!confirm(`Deseja enviar ${entries.length} demanda(s) estimada(s) (com pontos, horas e link SharePoint/OneDrive) para o Portal Operações?`)) {
         return;
       }
 
@@ -2015,7 +2140,7 @@
         }
       });
 
-      alert(`🚀 ${count} demanda(s) sincronizada(s) com sucesso na gaveta agile_command_center/backlog!`);
+      alert(`🚀 ${count} demanda(s) sincronizada(s) com sucesso em agile_command_center/poker_inbox!`);
     }
 
     function addStories() {
@@ -2037,8 +2162,8 @@
           title: item, 
           points: null, 
           hours: null,
-          pdfData: null,
-          pdfFileName: null,
+          docUrl: '',
+          reqDoc: null,
           acceptanceCriteria: null,
           qaHours: null,
           totalHours: null,
@@ -2096,13 +2221,14 @@
         const devH = (s.hours !== null && s.hours !== undefined) ? parseFloat(s.hours) : (pts !== null ? pts * config.hourMultiplier : null);
         const qaH = (s.qaHours !== null && s.qaHours !== undefined) ? parseFloat(s.qaHours) : null;
         const totalH = (devH !== null || qaH !== null) ? ((devH || 0) + (qaH || 0)) : null;
+        const hasDoc = Boolean(getStoryDocUrl(s));
 
         if (pts !== null) sumPoints += pts;
         if (devH !== null) sumDevHours += devH;
         if (qaH !== null) sumQaHours += qaH;
         if (totalH !== null) sumGrandTotal += totalH;
 
-        const statusLabel = (pts !== null) ? '✓ Estimada' : (s.pdfData ? 'Pronta p/ Voto' : 'Aguardando PDF');
+        const statusLabel = (pts !== null) ? '✓ Estimada' : (hasDoc ? 'Pronta p/ Voto' : 'Aguardando Link');
 
         const tr = document.createElement('tr');
         tr.innerHTML = `
@@ -2117,7 +2243,6 @@
         tbody.appendChild(tr);
       });
 
-      // Linha de Totais Consolidados
       const totalRow = document.createElement('tr');
       totalRow.className = 'pdf-total-row';
       totalRow.innerHTML = `
@@ -2163,24 +2288,26 @@
         li.className = `story-item ${gameState.activeStoryKey === key ? 'active' : ''}`;
         
         const isEstimated = (story.points !== null && story.points !== undefined);
+        const docUrl = getStoryDocUrl(story);
+
         let statusBadge = '';
-        if (!story.pdfData) {
-          statusBadge = '<span class="badge-status badge-pending">Aguardando PDF</span>';
+        if (!docUrl) {
+          statusBadge = '<span class="badge-status badge-pending">Aguardando Link</span>';
         } else if (!isEstimated) {
           statusBadge = '<span class="badge-status badge-ready">Pronta para Votação</span>';
         } else {
           statusBadge = `<span class="badge-status badge-done">✓ ${story.totalHours || story.hours}h Total (Dev ${story.hours}h + QA ${story.qaHours || 0}h)</span>`;
         }
 
-        let pdfButton = '';
-        if (story.pdfData) {
-          pdfButton = `<button type="button" class="badge-pdf-button" onclick="event.stopPropagation(); openPdfDocument('${key}');">📄 ${story.pdfFileName || 'PDF Anexo'}</button>`;
+        let docButton = '';
+        if (docUrl) {
+          docButton = `<button type="button" class="badge-pdf-button" onclick="event.stopPropagation(); openDocViewer('${key}');">📄 Visualizar Doc</button>`;
         }
 
         let bridgeAction = '';
         if (isEstimated && myRole === 'facilitator') {
           if (story.syncedToCommandCenter) {
-            bridgeAction = `<button type="button" class="badge-send-backlog" onclick="event.stopPropagation(); sendStoryToCommandCenter('${key}');" title="Reenviar atualização ao Command Center">✓ No Backlog</button>`;
+            bridgeAction = `<button type="button" class="badge-send-backlog" onclick="event.stopPropagation(); sendStoryToCommandCenter('${key}');" title="Reenviar atualização ao Portal Operações">✓ No Backlog</button>`;
           } else {
             bridgeAction = `<button type="button" class="badge-send-backlog" onclick="event.stopPropagation(); sendStoryToCommandCenter('${key}');">📤 Enviar p/ Backlog</button>`;
           }
@@ -2189,10 +2316,10 @@
         }
 
         li.innerHTML = `
-          <div><strong>${story.title}</strong></div>
+          <div><strong>${escapeHtml(story.title)}</strong></div>
           <div class="story-meta">
             ${statusBadge}
-            ${pdfButton}
+            ${docButton}
             ${bridgeAction}
           </div>
         `;
