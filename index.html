@@ -1389,7 +1389,7 @@
         gain.gain.exponentialRampToValueAtTime(0.005, now + duration);
 
         osc.connect(gain);
-        osc.connect(audioCtx.destination);
+        gain.connect(audioCtx.destination);
         osc.start(now);
         osc.stop(now + duration);
       } catch (e) {}
@@ -2033,7 +2033,7 @@
       alert(`Demanda pontuada: ${points} pts (${devHours}h Dev + ${qaHours}h QA = ${totalHours}h Total)!`);
     }
 
-    // Ponte de Integração: Envia para agile_command_center/poker_inbox no formato esperado pelo Board
+    // Ponte de Integração: Envia para agile_command_center/poker_inbox com SP e Horas Planejadas garantidos
     async function sendStoryToCommandCenter(storyKey, silent = false) {
       if (myRole !== 'facilitator') {
         if (!silent) alert('Apenas o Facilitador / GP pode enviar demandas para o Backlog.');
@@ -2041,20 +2041,23 @@
       }
 
       const story = gameState.stories[storyKey];
-      if (!story || story.points === null || story.points === undefined) {
+      if (!story || (story.points === null || story.points === undefined) && (story.sp === null || story.sp === undefined)) {
         if (!silent) alert('Conclua a estimativa desta demanda antes de enviá-la ao Backlog.');
         return false;
       }
 
       const docUrl = getStoryDocUrl(story);
       const sprintName = (config.gameName && config.gameName.trim() !== '') ? config.gameName : 'Sprint 14 — Portal Operações';
-      const ptsNum = parseFloat(story.points) || 0;
-      const devH = parseFloat(story.hours ?? (ptsNum * config.hourMultiplier)) || 0;
-      const qaH = parseFloat(story.qaHours || 0) || 0;
-      const totalH = parseFloat(story.totalHours ?? (devH + qaH)) || 0;
+      const mult = Math.max(0.5, parseFloat(config.hourMultiplier) || 2);
+      const rawPts = story.points ?? story.sp ?? 0;
+      const ptsNum = Math.max(0, parseFloat(String(rawPts).replace(',', '.')) || 0);
+      const devH = Math.max(0, parseFloat(String(story.hours ?? (ptsNum * mult)).replace(',', '.')) || 0);
+      const qaH = Math.max(0, parseFloat(String(story.qaHours ?? 0).replace(',', '.')) || 0);
+      const rawTotal = parseFloat(String(story.totalHours ?? (devH + qaH)).replace(',', '.')) || 0;
+      const plannedH = rawTotal > 0 ? +rawTotal.toFixed(1) : +(ptsNum * mult).toFixed(1);
 
       const notesParts = [
-        `Consenso: ${ptsNum} SP (${devH}h Dev${qaH > 0 ? ` + ${qaH}h QA = ${totalH}h` : ''})`,
+        `Consenso: ${ptsNum} SP (${devH}h Dev${qaH > 0 ? ` + ${qaH}h QA = ${plannedH}h` : ''})`,
         story.acceptanceCriteria ? `Critérios: ${story.acceptanceCriteria}` : ''
       ].filter(Boolean);
 
@@ -2064,16 +2067,17 @@
         pokerSourceKey: storyKey,
         title: story.title,
         sp: ptsNum,
-        planned: totalH > 0 ? totalH : devH,
+        points: ptsNum,
+        planned: plannedH,
+        devHours: devH,
+        qaHours: qaH,
+        totalHours: plannedH,
         consensus: `${ptsNum} SP`,
         room: sprintName,
         docUrl: docUrl || '',
         docTitle: story.title,
         notes: notesParts.join(' • '),
         acceptanceCriteria: story.acceptanceCriteria || '',
-        devHours: devH,
-        qaHours: qaH,
-        totalHours: totalH > 0 ? totalH : devH,
         sentBy: myName,
         syncedAt: new Date().toISOString()
       };
@@ -2083,9 +2087,14 @@
 
       try {
         await pokerInboxRef.child(safeInboxId).set(payload);
-        await roomRef.child(`stories/${storyKey}/syncedToCommandCenter`).set(true);
+        await roomRef.child(`stories/${storyKey}`).update({
+          points: ptsNum,
+          hours: devH,
+          totalHours: plannedH,
+          syncedToCommandCenter: true
+        });
         if (!silent) {
-          alert(`✅ Estimativa "${story.title}" enviada para o Backlog do Portal Operações!`);
+          alert(`✅ Estimativa "${story.title}" (${ptsNum} SP / ${plannedH}h) enviada para o Backlog do Portal Operações!`);
         }
         return true;
       } catch (err) {
@@ -2104,7 +2113,7 @@
       if (myRole !== 'facilitator') return;
 
       const entries = Object.entries(gameState.stories).filter(
-        ([_, s]) => s && s.title && s.points !== null && s.points !== undefined
+        ([_, s]) => s && s.title && ((s.points !== null && s.points !== undefined) || (s.sp !== null && s.sp !== undefined))
       );
       if (entries.length === 0) {
         alert('Nenhuma demanda concluída/estimada disponível para envio.');
